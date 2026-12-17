@@ -86,11 +86,7 @@ let currentAdminUser = null;
 
 function getCoverArt(track) {
   if (track.cover_url && track.cover_url.trim() !== "") return track.cover_url;
-  const g = (track.genre || "").toLowerCase();
-  if (g.includes("afro") || g.includes("amapiano")) return "images/cover-afrobeat.png";
-  if (g.includes("gospel") || g.includes("worship")) return "images/cover-gospel.png";
-  if (g.includes("hip") || g.includes("dancehall") || g.includes("reggae")) return "images/cover-hiphop.png";
-  return "images/cover-default.png";
+  return getCoverForGenre(track.genre);
 }
 
 function getDirectDownloadUrl(url, filename) {
