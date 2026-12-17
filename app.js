@@ -1,5 +1,5 @@
 // NileSongs.com Application Logic (Button-Phone + Smartphone Compatible)
-const SUPABASE_URL = "https://tlzeknoyuqybptybepjd.supabase.co";
+const SUPABASE_URL = "https://supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_kNgELL8nUaLWCwBP-XwfCQ_6zf-6jow";
 
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -192,6 +192,9 @@ function renderAllViews() {
 
   renderArtists("allArtistsGrid", filtered, 100);
   renderCharts("chartsList", trendingTracks.slice(0, 20));
+
+  // Admin-Only Delete & Manage List
+  renderAdminTracksList();
 }
 
 function renderTrackList(containerId, tracks) {
@@ -209,9 +212,6 @@ function renderTrackList(containerId, tracks) {
       const isVideo = track.media_type === "video";
       const safeFilename = `${track.artist} - ${track.title} (NileSongs.com).${isVideo ? "mp4" : "mp3"}`;
       const nativeDownloadUrl = `${track.audio_url}${track.audio_url.includes("?") ? "&" : "?"}download=${encodeURIComponent(safeFilename)}`;
-      const shareText = encodeURIComponent(
-        `Download "${track.title}" by ${track.artist} (${track.genre}) on NileSongs.com: ${window.location.origin}`
-      );
 
       return `
         <article class="track-card">
@@ -241,12 +241,7 @@ function renderTrackList(containerId, tracks) {
                 ? `<a href="${track.video_3gp_url}?download=video.3gp" download class="btn btn-outline btn-sm" onclick="incrementDownload('${track.id}')">⬇ 3GP</a>`
                 : ""
             }
-            <a href="https://wa.me/?text=${shareText}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">Share</a>
-            ${
-              currentUser
-                ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteTrack('${track.id}')">Delete</button>`
-                : ""
-            }
+            <button type="button" class="btn btn-whatsapp btn-sm" onclick="shareTrack('${track.id}')">📤 Share</button>
           </div>
         </article>
       `;
@@ -254,308 +249,21 @@ function renderTrackList(containerId, tracks) {
     .join("");
 }
 
-function renderArtists(containerId, tracks, limit) {
-  const container = document.getElementById(containerId);
-  if (!container) return;
+// Render Admin-Only Track Manager (Delete lives strictly inside Admin Panel)
+function renderAdminTracksList() {
+  const adminContainer = document.getElementById("adminTracksList");
+  if (!adminContainer) return;
 
-  const map = new Map();
-  tracks.forEach((t) => {
-    const name = (t.artist || "Unknown Artist").trim();
-    if (!map.has(name)) {
-      map.set(name, {
-        name,
-        count: 0,
-        region: t.district || t.region || "West Nile",
-        cover: getCoverArt(t),
-      });
-    }
-    map.get(name).count += 1;
-  });
-
-  const artists = Array.from(map.values()).slice(0, limit);
-  const badge = document.getElementById("artistCountBadge");
-  if (badge && containerId === "allArtistsGrid") {
-    badge.textContent = `${map.size} Artists`;
-  }
-
-  if (!artists.length) {
-    container.innerHTML = `<p class="small-note">No artists listed yet.</p>`;
+  if (!currentUser) {
+    adminContainer.innerHTML = "";
     return;
   }
 
-  container.innerHTML = artists
+  if (!allTracks.length) {
+    adminContainer.innerHTML = `<p class="small-note">No tracks uploaded yet.</p>`;
+    return;
+  }
+
+  adminContainer.innerHTML = allTracks
     .map(
-      (a) => `
-      <div class="artist-card" onclick="filterByArtist('${escapeHtml(a.name)}')">
-        <img src="${a.cover}" alt="${escapeHtml(a.name)}" class="artist-avatar" loading="lazy" />
-        <span class="artist-name">${escapeHtml(a.name)}</span>
-        <span class="artist-meta">${escapeHtml(a.region)} • ${a.count} Track(s)</span>
-      </div>
-    `
-    )
-    .join("");
-}
-
-function renderCharts(containerId, tracks) {
-  const container = document.getElementById(containerId);
-  if (!container) return;
-
-  if (!tracks.length) {
-    container.innerHTML = `<p class="small-note">No chart entries yet.</p>`;
-    return;
-  }
-
-  container.innerHTML = tracks
-    .map((t, idx) => {
-      const safeFilename = `${t.artist} - ${t.title} (NileSongs.com).mp3`;
-      const nativeUrl = `${t.audio_url}${t.audio_url.includes("?") ? "&" : "?"}download=${encodeURIComponent(safeFilename)}`;
-      return `
-        <div class="chart-row">
-          <div style="display:flex;align-items:center;gap:10px;">
-            <span class="chart-rank">#${idx + 1}</span>
-            <img src="${getCoverArt(t)}" alt="${escapeHtml(t.title)}" style="width:44px;height:44px;border-radius:6px;object-fit:cover;" />
-            <div>
-              <strong>${escapeHtml(t.title)}</strong>
-              <div style="font-size:0.82rem;color:var(--cyan);">${escapeHtml(t.artist)} • ${escapeHtml(t.genre)} (${t.downloads || 0} downloads)</div>
-            </div>
-          </div>
-          <div style="display:flex;gap:6px;">
-            <button type="button" class="btn btn-cyan btn-sm" onclick="playTrackById('${t.id}')">▶ Play</button>
-            <a href="${nativeUrl}" download="${escapeHtml(safeFilename)}" class="btn btn-gold btn-sm" onclick="handleSmartDownload(event, '${t.id}')">⬇ Download</a>
-          </div>
-        </div>
-      `;
-    })
-    .join("");
-}
-
-window.filterByArtist = function (artistName) {
-  const input = document.getElementById("searchInput");
-  input.value = artistName;
-  searchQuery = artistName.toLowerCase();
-  switchView("music");
-  renderAllViews();
-};
-
-// 8. Dual Button-Phone & Smartphone ID3 Cover-Art Download
-window.handleSmartDownload = async function (event, trackId) {
-  const song = allTracks.find((t) => String(t.id) === String(trackId));
-  if (!song) return;
-
-  incrementDownload(trackId);
-
-  // If video or browser lacks ID3Writer/Fetch blob support (button phones), let native <a href> download directly!
-  if (song.media_type === "video" || typeof window.ID3Writer === "undefined" || !window.fetch) {
-    return;
-  }
-
-  event.preventDefault();
-  try {
-    const coverUrl = getCoverArt(song);
-    const [audioRes, coverRes] = await Promise.all([fetch(song.audio_url), fetch(coverUrl)]);
-    const audioBuffer = await audioRes.arrayBuffer();
-    const coverBuffer = await coverRes.arrayBuffer();
-
-    const writer = new ID3Writer(audioBuffer);
-    writer
-      .setFrame("TIT2", song.title)
-      .setFrame("TPE1", [song.artist])
-      .setFrame("TALB", "NileSongs.com | +256776459209")
-      .setFrame("APIC", {
-        type: 3,
-        data: coverBuffer,
-        description: "NileSongs.com",
-      });
-    writer.addTag();
-
-    const blob = writer.getBlob();
-    const downloadUrl = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = downloadUrl;
-    a.download = `${song.artist} - ${song.title} (NileSongs.com).mp3`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(downloadUrl);
-  } catch (err) {
-    // Fallback to direct file download
-    window.location.href = song.audio_url;
-  }
-};
-
-window.incrementDownload = async function (trackId) {
-  const song = allTracks.find((t) => String(t.id) === String(trackId));
-  if (!song) return;
-  const nextCount = (song.downloads || 0) + 1;
-  song.downloads = nextCount;
-  await supabaseClient.from("tracks").update({ downloads: nextCount }).eq("id", trackId);
-};
-
-// 9. Sticky Audio Player
-window.playTrackById = function (trackId) {
-  const idx = playlist.findIndex((t) => String(t.id) === String(trackId));
-  if (idx === -1) return;
-  currentTrackIndex = idx;
-  loadAndPlay(playlist[idx]);
-};
-
-function loadAndPlay(song) {
-  const player = document.getElementById("stickyPlayer");
-  const audio = document.getElementById("audioElement");
-  document.getElementById("playerCover").src = getCoverArt(song);
-  document.getElementById("playerTitle").textContent = song.title;
-  document.getElementById("playerArtist").textContent = song.artist;
-  audio.src = song.audio_url;
-  player.classList.remove("hidden");
-  audio.play().catch(() => {});
-}
-
-function initPlayerControls() {
-  const audio = document.getElementById("audioElement");
-  document.getElementById("prevTrackBtn").addEventListener("click", () => {
-    if (!playlist.length) return;
-    currentTrackIndex = (currentTrackIndex - 1 + playlist.length) % playlist.length;
-    loadAndPlay(playlist[currentTrackIndex]);
-  });
-
-  document.getElementById("nextTrackBtn").addEventListener("click", () => {
-    if (!playlist.length) return;
-    currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
-    loadAndPlay(playlist[currentTrackIndex]);
-  });
-
-  audio.addEventListener("ended", () => {
-    if (!playlist.length) return;
-    currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
-    loadAndPlay(playlist[currentTrackIndex]);
-  });
-
-  document.getElementById("closePlayerBtn").addEventListener("click", () => {
-    audio.pause();
-    document.getElementById("stickyPlayer").classList.add("hidden");
-  });
-}
-
-// 10. Admin Authentication & Uploader
-async function checkSession() {
-  const { data } = await supabaseClient.auth.getSession();
-  updateAdminUI(data.session?.user || null);
-}
-
-function updateAdminUI(user) {
-  currentUser = user;
-  const loginForm = document.getElementById("adminLoginForm");
-  const dashboard = document.getElementById("adminDashboard");
-  const badge = document.getElementById("adminUserBadge");
-
-  if (user) {
-    loginForm.classList.add("hidden");
-    dashboard.classList.remove("hidden");
-    document.getElementById("loggedAdminEmail").textContent = user.email;
-    badge.textContent = "Admin Active";
-  } else {
-    loginForm.classList.remove("hidden");
-    dashboard.classList.add("hidden");
-    badge.textContent = "Signed Out";
-  }
-  renderAllViews();
-}
-
-function initAdminAuth() {
-  document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const email = document.getElementById("adminEmail").value.trim();
-    const password = document.getElementById("adminPassword").value;
-    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-    if (error) {
-      alert("Login failed: " + error.message);
-      return;
-    }
-    updateAdminUI(data.user);
-  });
-
-  document.getElementById("adminLogoutBtn").addEventListener("click", async () => {
-    await supabaseClient.auth.signOut();
-    updateAdminUI(null);
-  });
-
-  document.getElementById("uploadTrackForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    if (!currentUser) return alert("Please sign in as Admin first.");
-
-    const statusEl = document.getElementById("uploadStatus");
-    const submitBtn = document.getElementById("uploadSubmitBtn");
-    submitBtn.disabled = true;
-    statusEl.textContent = "Uploading media to NileSongs.com... Please wait.";
-
-    try {
-      const title = document.getElementById("trackTitle").value.trim();
-      const artist = document.getElementById("trackArtist").value.trim();
-      const genre = document.getElementById("trackGenre").value;
-      const region = document.getElementById("trackRegion").value;
-      const district = document.getElementById("trackDistrict").value;
-      const mediaType = document.getElementById("trackType").value;
-
-      const mediaFile = document.getElementById("mediaFile").files[0];
-      const video3gpFile = document.getElementById("video3gpFile").files[0];
-      const coverFile = document.getElementById("coverFile").files[0];
-
-      const audioUrl = await uploadFileToBucket(mediaFile, "media");
-      const video3gpUrl = video3gpFile ? await uploadFileToBucket(video3gpFile, "3gp") : null;
-      const coverUrl = coverFile ? await uploadFileToBucket(coverFile, "covers") : null;
-
-      const { error } = await supabaseClient.from("tracks").insert([
-        {
-          title,
-          artist,
-          genre,
-          region,
-          district,
-          media_type: mediaType,
-          audio_url: audioUrl,
-          video_3gp_url: video3gpUrl,
-          cover_url: coverUrl,
-          downloads: 0,
-        },
-      ]);
-
-      if (error) throw error;
-
-      statusEl.textContent = "Published successfully!";
-      document.getElementById("uploadTrackForm").reset();
-      await fetchTracks();
-    } catch (err) {
-      statusEl.textContent = "Upload error: " + err.message;
-    } finally {
-      submitBtn.disabled = false;
-    }
-  });
-}
-
-async function uploadFileToBucket(file, folder) {
-  const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-  const path = `${folder}/${Date.now()}_${cleanName}`;
-  const { error } = await supabaseClient.storage.from("nilesongs-media").upload(path, file);
-  if (error) throw error;
-  const { data } = supabaseClient.storage.from("nilesongs-media").getPublicUrl(path);
-  return data.publicUrl;
-}
-
-window.deleteTrack = async function (trackId) {
-  if (!currentUser) return;
-  if (!confirm("Delete this track from NileSongs.com?")) return;
-  const { error } = await supabaseClient.from("tracks").delete().eq("id", trackId);
-  if (error) {
-    alert("Could not delete: " + error.message);
-    return;
-  }
-  await fetchTracks();
-};
-
-function escapeHtml(str) {
-  return String(str || "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
+      (track) => `
