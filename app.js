@@ -5,10 +5,23 @@ const SUPABASE_ANON_KEY = "sb_publishable_kNgELL8nUaLWCwBP-XwfCQ_6zf-6jow";
 const supabaseClient = (typeof supabase !== "undefined" && SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_PROJECT_ID"))
   ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
   : null;
-
+   function getCoverForGenre(genre) {
+  const g = (genre || '').toLowerCase();
+  if (g.includes('dj') || g.includes('mix')) return 'images/cover-djmix.png';
+  if (g.includes('traditional') || g.includes('cultural')) return 'images/cover-traditional.png';
+  if (g.includes('r&b') || g.includes('rnb') || g.includes('zouk')) return 'images/cover-rnb.png';
+  if (g.includes('reggae')) return 'images/cover-reggae.png';
+  if (g.includes('amapiano')) return 'images/cover-amapiano.png';
+  if (g.includes('afrobeat')) return 'images/cover-afrobeat.png';
+  if (g.includes('dancehall') || g.includes('ragga')) return 'images/cover-dancehall.png';
+  if (g.includes('gospel') || g.includes('worship')) return 'images/cover-gospel.png';
+  if (g.includes('hip-hop') || g.includes('hiphop') || g.includes('rap')) return 'images/cover-hiphop.png';
+  return 'images/cover-default.png';
+}
 const DEMO_TRACKS = [
   {
     id: "demo-1",
+ 
     title: "West Nile Anthem (Arua to Madi-Okollo)",
     artist: "Nile All-Stars",
     region: "West Nile",
