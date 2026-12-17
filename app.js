@@ -1,8 +1,7 @@
 // NileSongs.com - Dual Button-Phone & Smartphone Engine + District Filtering + Admin Uploader
 // Replace these two values with your Supabase Project URL and Anon Public Key:
-const SUPABASE_URL = "https://YOUR_PROJECT_ID.supabase.co";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
-
+const SUPABASE_URL = "https://tlzeknoyuqybptybepjd.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_kNgELL8nUaLWCwBP-XwfCQ_6zf-6jow";
 const supabaseClient = (typeof supabase !== "undefined" && SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_PROJECT_ID"))
   ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
   : null;
