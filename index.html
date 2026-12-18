@@ -6,7 +6,7 @@
   <title>NileSongs.com | Free MP3, Videos, Lyrics & East African Music</title>
   <meta name="description" content="Download latest Ugandan, West Nile, and African MP3 songs, DJ Mixes, videos, song lyrics, and entertainment news on NileSongs.com." />
   <link rel="stylesheet" href="styles.css" />
-  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="https://jsdelivr.net"></script>
 </head>
 <body>
   <header class="site-header">
@@ -21,7 +21,7 @@
       <div class="header-actions">
         <button id="themeToggle" class="btn-sm" onclick="toggleTheme()" title="Switch Light/Dark Mode">Theme</button>
         <button class="btn-sm btn-accent" onclick="showSection('submit')">+ Submit Music</button>
-        <a href="admin.html" class="btn-sm">Admin</a>
+        <button id="adminNavBtn" class="btn-sm" onclick="openAdminModal()">Admin</button>
       </div>
     </div>
 
