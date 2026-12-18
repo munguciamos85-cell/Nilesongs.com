@@ -1,0 +1,16 @@
+{
+  "name": "NileSongs.com - West Nile & Africa Music",
+  "short_name": "NileSongs",
+  "description": "Fast MP3, MP4 & 3GP music downloads, lyrics, and events from West Nile & Africa.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#070b14",
+  "theme_color": "#10b981",
+  "icons": [
+    {
+      "src": "cover-default.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
