@@ -36,6 +36,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   initAdminAuth();
   await checkSession();
   await fetchTracks();
+    initEventsUploader();
+  await fetchEvents();
+  renderNewSongs();
 });
 
 // 3. Light / Dark Mode
@@ -597,3 +600,181 @@ function escapeHtml(str) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 }
+// ==========================================
+// 8. NEW SONGS VIEW & UPCOMING EVENTS SYSTEM
+// ==========================================
+let allEvents = [];
+
+function renderNewSongs() {
+  const grid = document.getElementById("newSongsGrid");
+  if (!grid) return;
+  const audioTracks = (allTracks || []).filter(
+    (t) => (t.media_type || "audio").toLowerCase() === "audio"
+  );
+  if (!audioTracks.length) {
+    grid.innerHTML = "<p class='empty-state'>No new songs uploaded yet.</p>";
+    return;
+  }
+  grid.innerHTML = audioTracks
+    .map((song) => {
+      const cover = escapeHtml(getCoverArt(song));
+      const title = escapeHtml(song.title);
+      const artist = escapeHtml(song.artist);
+      const genre = escapeHtml(song.genre || "Afrobeat");
+      const downloadUrl = escapeHtml(song.audio_url || "#");
+      const shareText = encodeURIComponent(
+        `Download ${song.title} by ${song.artist} on NileSongs.com: ${window.location.href}`
+      );
+      return `
+        <article class="track-card">
+          <img src="${cover}" alt="${title}" class="track-cover" loading="lazy" />
+          <div class="track-info">
+            <h4>${title}</h4>
+            <p class="artist-name">${artist}</p>
+            <span class="badge">${genre}</span>
+            <div class="track-actions">
+              <a href="${downloadUrl}" download class="btn btn-primary">Download MP3</a>
+              <a href="https://wa.me{shareText}" target="_blank" rel="noopener" class="btn btn-outline">Share</a>
+            </div>
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+}
+
+async function fetchEvents() {
+  const { data, error } = await supabaseClient
+    .from("events")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Error fetching events:", error.message);
+    return;
+  }
+  allEvents = data || [];
+  renderEvents();
+  renderAdminEvents();
+}
+
+function createEventCardHTML(ev) {
+  const title = escapeHtml(ev.title);
+  const date = escapeHtml(ev.event_date);
+  const venue = escapeHtml(ev.venue);
+  const fee = ev.entry_fee ? `🎟️ Entry: ${escapeHtml(ev.entry_fee)}` : "";
+  const poster = escapeHtml(ev.poster_url);
+  const cleanPhone = (ev.whatsapp_number || "256776459209").replace(/[^0-9]/g, "");
+  const waMsg = encodeURIComponent(`Hello, I am inquiring about the event: ${ev.title}`);
+
+  return `
+    <article class="event-card">
+      <img src="${poster}" alt="${title}" class="event-poster" loading="lazy" />
+      <div class="event-info">
+        <h4>${title}</h4>
+        <p class="event-meta">📅 ${date}</p>
+        <p class="event-meta">📍 ${venue}</p>
+        ${fee ? `<p class="event-meta">${fee}</p>` : ""}
+        <a href="https://wa.me{cleanPhone}?text=${waMsg}" target="_blank" rel="noopener" class="event-btn">
+          Inquire / Book on WhatsApp
+        </a>
+      </div>
+    </article>
+  `;
+}
+
+function renderEvents() {
+  const homeGrid = document.getElementById("homeEventsGrid");
+  const allGrid = document.getElementById("allEventsGrid");
+
+  if (homeGrid) {
+    homeGrid.innerHTML = allEvents.length
+      ? allEvents.slice(0, 4).map(createEventCardHTML).join("")
+      : "<p class='empty-state'>No upcoming events listed yet.</p>";
+  }
+  if (allGrid) {
+    allGrid.innerHTML = allEvents.length
+      ? allEvents.map(createEventCardHTML).join("")
+      : "<p class='empty-state'>No upcoming events listed yet.</p>";
+  }
+}
+
+function renderAdminEvents() {
+  const container = document.getElementById("adminEventsList");
+  if (!container) return;
+  if (!allEvents.length) {
+    container.innerHTML = "";
+    return;
+  }
+  container.innerHTML =
+    "<h4>Manage Uploaded Events</h4>" +
+    allEvents
+      .map(
+        (ev) => `
+        <div class="admin-track-row" style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(148,163,184,0.2);">
+          <span><strong>${escapeHtml(ev.title)}</strong> — ${escapeHtml(ev.event_date)}</span>
+          <button type="button" class="btn btn-outline" onclick="deleteEvent('${ev.id}')">Delete</button>
+        </div>
+      `
+      )
+      .join("");
+}
+
+function initEventsUploader() {
+  const form = document.getElementById("eventUploadForm");
+  if (!form) return;
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const statusEl = document.getElementById("eventUploadStatus");
+    const submitBtn = form.querySelector("button[type='submit']");
+
+    const title = document.getElementById("eventTitle").value.trim();
+    const eventDate = document.getElementById("eventDate").value.trim();
+    const venue = document.getElementById("eventVenue").value.trim();
+    const entryFee = document.getElementById("eventFee").value.trim();
+    const whatsapp = document.getElementById("eventWhatsapp").value.trim();
+    const posterFile = document.getElementById("eventPosterFile").files[0];
+
+    if (!posterFile) return;
+
+    try {
+      submitBtn.disabled = true;
+      statusEl.textContent = "Uploading event poster...";
+
+      const posterUrl = await uploadFileToBucket(posterFile, "events");
+
+      const { error } = await supabaseClient.from("events").insert([
+        {
+          title,
+          event_date: eventDate,
+          venue,
+          entry_fee: entryFee,
+          whatsapp_number: whatsapp,
+          poster_url: posterUrl,
+        },
+      ]);
+
+      if (error) throw error;
+
+      statusEl.textContent = "Event poster published successfully!";
+      form.reset();
+      await fetchEvents();
+    } catch (err) {
+      statusEl.textContent = "Event upload error: " + err.message;
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+}
+
+window.deleteEvent = async function (eventId) {
+  if (!currentUser) return;
+  if (!confirm("Delete this event poster from NileSongs.com?")) return;
+  const { error } = await supabaseClient.from("events").delete().eq("id", eventId);
+  if (error) {
+    alert("Could not delete event: " + error.message);
+    return;
+  }
+  await fetchEvents();
+};
