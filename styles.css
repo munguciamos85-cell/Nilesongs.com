@@ -632,3 +632,42 @@ a:focus, button:focus, input:focus, select:focus {
   display: flex;
   gap: 4px;
 }
+/* Ad & Promo Banner Slots */
+.ad-banner-slot {
+  max-width: 900px;
+  margin: 16px auto;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px dashed rgba(148, 163, 184, 0.45);
+  background: rgba(15, 23, 42, 0.04);
+  text-align: center;
+  overflow: hidden;
+}
+
+.ad-label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.65;
+  margin-bottom: 6px;
+}
+
+.ad-promo-box {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  padding: 10px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.14), rgba(59, 130, 246, 0.14));
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ad-promo-box small {
+  display: block;
+  font-weight: 400;
+  font-size: 12px;
+  margin-top: 4px;
+  opacity: 0.85;
+}
