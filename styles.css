@@ -1,18 +1,18 @@
 :root {
   --bg: #070b14;
-  --surface: #101726;
-  --surface-elevated: #172033;
-  --surface-hover: #1e293b;
+  --surface: #0f1624;
+  --surface-elevated: #162033;
+  --surface-hover: #1e2b45;
   --text: #f8fafc;
   --muted: #94a3b8;
   --primary: #10b981;
   --primary-dark: #059669;
   --accent: #f59e0b;
   --border: #1e293b;
-  --border-light: #2d3b55;
+  --border-light: #2c3b57;
   --danger: #ef4444;
   --focus-ring: #38bdf8;
-  --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
 }
 
 body.light-mode,
@@ -41,8 +41,8 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
   background-color: var(--bg);
   color: var(--text);
-  line-height: 1.5;
-  padding-bottom: 90px;
+  line-height: 1.55;
+  padding-bottom: 92px;
 }
 
 a {
@@ -55,7 +55,7 @@ a:hover {
   color: var(--accent);
 }
 
-/* D-Pad & Keyboard Focus for Button Phones */
+/* High-Visibility D-Pad Focus for Button Phones */
 a:focus,
 button:focus,
 input:focus,
@@ -65,19 +65,14 @@ textarea:focus {
   outline-offset: 2px;
 }
 
-/* Sleek Compact Header */
+/* Solid Non-Transparent Sticky Header */
 header {
-  background: rgba(16, 23, 38, 0.97);
+  background: var(--surface);
   border-bottom: 1px solid var(--border-light);
   position: sticky;
   top: 0;
-  z-index: 80;
+  z-index: 90;
   box-shadow: var(--shadow);
-}
-
-body.light-mode header,
-body.light header {
-  background: rgba(255, 255, 255, 0.97);
 }
 
 header > div:first-child {
@@ -86,14 +81,14 @@ header > div:first-child {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 8px 16px;
+  padding: 10px 16px;
   gap: 10px;
   flex-wrap: wrap;
 }
 
 header img {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 10px;
   object-fit: cover;
   border: 2px solid var(--primary);
@@ -102,7 +97,7 @@ header img {
 nav {
   background: var(--surface-elevated);
   border-top: 1px solid var(--border);
-  padding: 6px 14px;
+  padding: 7px 14px;
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
@@ -129,7 +124,7 @@ nav button.active {
   color: #ffffff;
 }
 
-/* Main Container & Cards */
+/* Main Layout */
 main {
   max-width: 1120px;
   margin: 0 auto;
@@ -158,9 +153,12 @@ h2 {
 }
 
 h2 a {
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  white-space: nowrap;
+  background: var(--surface-elevated);
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-light);
 }
 
 h3 {
@@ -170,7 +168,7 @@ h3 {
   color: var(--primary);
 }
 
-/* Search Bar & Filter Pills */
+/* Search & Filter Pills */
 input[type="search"],
 #searchInput {
   width: min(100%, 420px);
@@ -230,29 +228,36 @@ a[download]:hover,
   filter: brightness(1.1);
 }
 
-/* FIX 1: Cap Promo & Hero Banners so they never stretch across the screen */
-[class*="promo"],
-[class*="ad-"],
-.banner {
+/* FIXED: Clean Single-Border Promo & Ad Banners (No Overlapping Boxes) */
+.promo-banner,
+.ad-banner,
+.sponsored-box {
   background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(245, 158, 11, 0.12) 100%);
-  border: 1px dashed var(--accent);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  border-left: 4px solid var(--accent);
   border-radius: 12px;
   padding: 12px 16px;
-  margin: 12px 0;
-  font-size: 0.88rem;
+  margin: 14px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
-[class*="promo"] img,
-[class*="ad-"] img,
-.banner img {
-  width: 100% !important;
-  max-height: 120px !important;
-  object-fit: cover;
-  border-radius: 10px;
-  margin-top: 8px;
+.promo-badge,
+.ad-label {
+  background: var(--accent);
+  color: #000000;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.4px;
 }
 
-/* FIX 2: Compact Square Thumbnails & Horizontal Track Rows */
+/* Compact Square Thumbnails & Track Rows */
 main section img {
   width: 60px !important;
   height: 60px !important;
@@ -279,7 +284,7 @@ main section img {
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  transition: border-color 0.15s ease, background 0.15s ease;
 }
 
 #trendingList > div:hover,
@@ -288,8 +293,13 @@ main section img {
 #chartsList > div:hover,
 .track-item:hover {
   border-color: var(--primary);
-  transform: translateY(-1px);
+  background: var(--surface-elevated);
 }
+
+/* Top Charts Rank Highlights (#1 Gold, #2 Silver, #3 Bronze) */
+#chartsList > div:nth-child(1) { border-left: 4px solid #f59e0b; }
+#chartsList > div:nth-child(2) { border-left: 4px solid #94a3b8; }
+#chartsList > div:nth-child(3) { border-left: 4px solid #b45309; }
 
 /* Video & Artist Multi-Column Grids */
 #videosList,
@@ -297,7 +307,7 @@ main section img {
 #artistsList,
 #homeArtistsList {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
   gap: 14px;
 }
 
@@ -338,37 +348,22 @@ main section img {
   border: 2px solid var(--primary);
 }
 
-/* FIX 3: Clean Stacked Admin Form Alignment */
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  max-width: 460px;
-  width: 100%;
-}
-
-form input[type="text"],
-form input[type="email"],
-form input[type="password"],
-form input[type="file"],
-form select,
-form textarea {
-  width: 100%;
+/* Admin Inputs & Buttons */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="file"],
+select,
+textarea {
   background: var(--bg);
   color: var(--text);
   border: 1px solid var(--border-light);
   border-radius: 10px;
-  padding: 10px 14px;
+  padding: 9px 14px;
   font-size: 0.9rem;
+  max-width: 100%;
 }
 
-form button[type="submit"] {
-  width: 100%;
-  padding: 11px 16px;
-  font-size: 0.92rem;
-}
-
-/* Bullet Lists */
 section ul {
   padding-left: 20px;
   margin: 8px 0;
@@ -399,7 +394,7 @@ section li strong {
   gap: 10px;
   flex-wrap: wrap;
   z-index: 100;
-  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.55);
 }
 
 #stickyPlayer img {
@@ -418,7 +413,7 @@ audio {
 footer {
   background: var(--surface);
   border-top: 1px solid var(--border-light);
-  padding: 20px 16px;
+  padding: 22px 16px;
   text-align: center;
   color: var(--muted);
   font-size: 0.84rem;
