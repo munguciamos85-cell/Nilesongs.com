@@ -1,5 +1,5 @@
-const SUPABASE_URL = "https://supabase.co";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY_HERE";
+const SUPABASE_URL = "https://tlzeknoyuqybptybepjd.supabase.co";
+sb_publishable_kNgELL8nUaLWCwBP-XwfCQ_6zf-6jow
 const STORAGE_BUCKET = "media";
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
