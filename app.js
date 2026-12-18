@@ -192,6 +192,7 @@ function renderAllViews() {
 
   renderArtists("allArtistsGrid", filtered, 100);
   renderCharts("chartsList", trendingTracks.slice(0, 20));
+  renderAdminTracksList();
 }
 
 function renderTrackList(containerId, tracks) {
@@ -241,18 +242,54 @@ function renderTrackList(containerId, tracks) {
                 ? `<a href="${track.video_3gp_url}?download=video.3gp" download class="btn btn-outline btn-sm" onclick="incrementDownload('${track.id}')">⬇ 3GP</a>`
                 : ""
             }
-            <a href="https://wa.me/?text=${shareText}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">Share</a>
-            ${
-              currentUser
-                ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteTrack('${track.id}')">Delete</button>`
-                : ""
-            }
+            <button type="button" class="btn btn-whatsapp btn-sm" onclick="shareTrack('${track.id}')">📤 Share</button>
           </div>
         </article>
       `;
     })
     .join("");
 }
+function renderAdminTracksList() {
+  const box = document.getElementById("adminTracksList");
+  if (!box) return;
+  if (!currentUser) {
+    box.innerHTML = "";
+    return;
+  }
+  box.innerHTML = allTracks
+    .map(
+      (t) => `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border-radius:8px;background:rgba(255,255,255,0.06);">
+        <div>
+          <strong>${escapeHtml(t.title)}</strong>
+          <div style="font-size:0.8rem;opacity:0.8;">${escapeHtml(t.artist)} • ${t.media_type === "video" ? "Video" : "Audio"}</div>
+        </div>
+        <button type="button" class="btn btn-danger btn-sm" onclick="deleteTrack('${t.id}')">Delete</button>
+      </div>`
+    )
+    .join("");
+}
+
+window.shareTrack = async function (trackId) {
+  const t = allTracks.find((x) => String(x.id) === String(trackId));
+  if (!t) return;
+  const shareUrl = window.location.origin + window.location.pathname;
+  const shareTitle = `${t.title} - ${t.artist} | NileSongs.com`;
+  const shareText = `Listen & Download "${t.title}" by ${t.artist} on NileSongs.com!`;
+
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
+      return;
+    } catch (e) {
+      if (e.name === "AbortError") return;
+    }
+  }
+
+  const msg = encodeURIComponent(`${shareText}\n${shareUrl}`);
+  window.open(`https://wa.me{msg}`, "_blank", "noopener");
+};
+
 
 function renderArtists(containerId, tracks, limit) {
   const container = document.getElementById(containerId);
