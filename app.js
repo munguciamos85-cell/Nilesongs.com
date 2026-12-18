@@ -1,5 +1,5 @@
 // NileSongs.com Application Logic (Button-Phone + Smartphone Compatible)
-const SUPABASE_URL = "https://supabase.co";
+const SUPABASE_URL = "https://tlzeknoyuqybptybepjd.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_kNgELL8nUaLWCwBP-XwfCQ_6zf-6jow";
 
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
