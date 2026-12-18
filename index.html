@@ -3,471 +3,204 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NileSongs.com — West Nile &amp; Africa's Latest Music, Videos &amp; MP3 Downloads</title>
-  <meta name="description" content="Download and stream the latest West Nile, Ugandan, and African MP3 songs, MP4 &amp; 3GP videos, Afrobeat, Gospel, Dancehall, Amapiano, Hip-Hop, Reggae, and DJ Mixes free on button phones and smartphones." />
-  <meta property="og:title" content="NileSongs.com — Africa's Latest Music &amp; Videos" />
-  <meta property="og:description" content="Free MP3, MP4 &amp; 3GP downloads from West Nile (Arua, Nebbi, Yumbe, Koboko, Madi-Okollo, Adjumani, Moyo, Zombo, Maracha, Pakwach) and across Africa." />
-    <link rel="canonical" href="https://munguciamos85-cell.github.io/Nilesongs.com/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="NileSongs.com" />
-  <meta property="og:url" content="https://munguciamos85-cell.github.io/Nilesongs.com/" />
-  <meta property="og:image" content="https://munguciamos85-cell.github.io/Nilesongs.com/cover-default.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://munguciamos85-cell.github.io/Nilesongs.com/cover-default.jpg" />
+  <title>NileSongs.com | Free MP3, Videos, Lyrics & East African Music</title>
+  <meta name="description" content="Download latest Ugandan, West Nile, and African MP3 songs, DJ Mixes, videos, song lyrics, and entertainment news on NileSongs.com." />
   <link rel="stylesheet" href="styles.css" />
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="https://cdn.jsdelivr.net/npm/browser-id3-writer@4.4.0/dist/browser-id3-writer.min.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="https://jsdelivr.net"></script>
 </head>
 <body>
   <header class="site-header">
-    <div class="container header-top">
-      <a href="#home" class="brand" data-nav="home">
-        <img src="cover-default.jpg" alt="NileSongs.com" class="brand-logo" />
+    <div class="header-top">
+      <a href="#home" class="brand" onclick="showSection('home')">
+        <img src="cover-default.jpg" alt="NileSongs Logo" class="brand-logo" />
         <div>
-          <span class="brand-title">NILESONGS.COM</span>
-          <span class="brand-sub">West Nile &amp; Africa's Latest Hits • MP3 • MP4 • 3GP</span>
+          <span class="brand-title">NileSongs.com</span>
+          <small class="brand-tag">Fast MP3 &amp; Video Downloads</small>
         </div>
       </a>
       <div class="header-actions">
-        <button type="button" id="themeToggle" class="btn btn-outline" aria-label="Toggle Light or Dark Mode">☀ Light / Dark</button>
-        <a href="#adminSection" class="btn btn-gold" id="adminJumpBtn">Admin Upload</a>
+        <button id="themeToggle" class="btn-sm" onclick="toggleTheme()" title="Switch Light/Dark Mode">Theme</button>
+        <button class="btn-sm btn-accent" onclick="showSection('submit')">+ Submit Music</button>
+        <button id="adminNavBtn" class="btn-sm" onclick="openAdminModal()">Admin</button>
       </div>
     </div>
 
-    <nav class="main-nav" aria-label="Primary Navigation">
-      <div class="container nav-list">
-        <a href="#home" class="nav-link active" data-nav="home">Home</a>
-        <a href="#music" class="nav-link" data-nav="music">Music</a>
-        <a href="#new-songs" data-nav="new-songs">New Songs</a>
-<a href="#events" class="nav-link" data-nav="events">Events</a>
-        <a href="#videos" class="nav-link" data-nav="videos">Videos</a>
-        <a href="#artists" class="nav-link" data-nav="artists">Artists</a>
-        <a href="#charts" class="nav-link" data-nav="charts">Charts</a>
-        <a href="#about" class="nav-link" data-nav="about">About</a>
-        <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
-      </div>
+    <div class="search-bar-wrap">
+      <input type="search" id="globalSearch" placeholder="Search songs, artists, lyrics, albums, or DJ mixes..." oninput="handleSearch()" />
+      <select id="regionFilter" onchange="handleSearch()">
+        <option value="all">All Regions</option>
+        <option value="West Nile">West Nile (Arua/Madi-Okollo)</option>
+        <option value="Central Uganda">Central Uganda</option>
+        <option value="Northern Uganda">Northern Uganda</option>
+        <option value="East Africa">East Africa (KE/TZ/RW)</option>
+        <option value="Nigeria & Naija">Nigeria / Naija</option>
+        <option value="South Africa">South Africa</option>
+      </select>
+    </div>
+
+    <nav class="main-nav" aria-label="Main Navigation">
+      <button class="nav-btn active" data-target="home" onclick="showSection('home')">Home</button>
+      <button class="nav-btn" data-target="music" onclick="showSection('music')">New Songs</button>
+      <button class="nav-btn" data-target="charts" onclick="showSection('charts')">Top Charts</button>
+      <button class="nav-btn" data-target="albums" onclick="showSection('albums')">Albums &amp; Mixes</button>
+      <button class="nav-btn" data-target="lyrics" onclick="showSection('lyrics')">Lyrics</button>
+      <button class="nav-btn" data-target="videos" onclick="showSection('videos')">Videos</button>
+      <button class="nav-btn" data-target="artists" onclick="showSection('artists')">Artists</button>
+      <button class="nav-btn" data-target="news" onclick="showSection('news')">News &amp; Reviews</button>
+      <button class="nav-btn" data-target="submit" onclick="showSection('submit')">Submit Song</button>
     </nav>
   </header>
 
-  <main class="container main-content">
-    <section class="search-filter-box" aria-label="Search and Filters">
-      <div class="search-row">
-        <input type="search" id="searchInput" placeholder="Search songs, artists, districts, genres..." aria-label="Search songs or artists" />
-        <button type="button" id="clearFiltersBtn" class="btn btn-outline">Reset</button>
-      </div>
-
-      <div class="filter-group">
-        <span class="filter-label">Region / Country:</span>
-        <div class="chip-row" id="regionChips">
-          <button type="button" class="chip active" data-region="All">All Regions</button>
-          <button type="button" class="chip chip-featured" data-region="West Nile">★ West Nile (UG)</button>
-          <button type="button" class="chip" data-region="Central Uganda">Central Uganda</button>
-          <button type="button" class="chip" data-region="Northern Uganda">Northern Uganda</button>
-          <button type="button" class="chip" data-region="Eastern Uganda">Eastern Uganda</button>
-          <button type="button" class="chip" data-region="Western Uganda">Western Uganda</button>
-          <button type="button" class="chip" data-region="Kenya">Kenya</button>
-          <button type="button" class="chip" data-region="Tanzania">Tanzania</button>
-          <button type="button" class="chip" data-region="South Sudan">South Sudan</button>
-          <button type="button" class="chip" data-region="DR Congo">DR Congo</button>
-          <button type="button" class="chip" data-region="Nigeria">Nigeria</button>
-          <button type="button" class="chip" data-region="South Africa">South Africa</button>
-          <button type="button" class="chip" data-region="Jamaica / Global">Jamaica / Global</button>
+  <main class="container">
+    <!-- HOME SECTION -->
+    <section id="sec-home" class="page-section active">
+      <div class="spotlight-grid">
+        <div class="spotlight-card" id="songOfDayBox">
+          <span class="badge badge-gold">Song of the Day</span>
+          <div id="songOfDayContent">Loading featured track...</div>
+        </div>
+        <div class="spotlight-card" id="songOfWeekBox">
+          <span class="badge badge-green">Song of the Week</span>
+          <div id="songOfWeekContent">Loading weekly pick...</div>
         </div>
       </div>
 
-      <div class="filter-group" id="districtFilterGroup">
-        <span class="filter-label">West Nile District:</span>
-        <div class="chip-row" id="districtChips">
-          <button type="button" class="chip active" data-district="All">All West Nile</button>
-          <button type="button" class="chip" data-district="Arua">Arua</button>
-          <button type="button" class="chip" data-district="Madi-Okollo">Madi-Okollo</button>
-          <button type="button" class="chip" data-district="Nebbi">Nebbi</button>
-          <button type="button" class="chip" data-district="Yumbe">Yumbe</button>
-          <button type="button" class="chip" data-district="Koboko">Koboko</button>
-          <button type="button" class="chip" data-district="Adjumani">Adjumani</button>
-          <button type="button" class="chip" data-district="Moyo">Moyo</button>
-          <button type="button" class="chip" data-district="Zombo">Zombo</button>
-          <button type="button" class="chip" data-district="Maracha">Maracha</button>
-          <button type="button" class="chip" data-district="Pakwach">Pakwach</button>
-          <button type="button" class="chip" data-district="Obongi">Obongi</button>
-          <button type="button" class="chip" data-district="Terego">Terego</button>
-        </div>
+      <div class="genre-pills">
+        <button class="pill active" onclick="filterGenre('all', this)">All</button>
+        <button class="pill" onclick="filterGenre('Afrobeat', this)">Afrobeat</button>
+        <button class="pill" onclick="filterGenre('Dancehall', this)">Dancehall</button>
+        <button class="pill" onclick="filterGenre('Gospel', this)">Gospel</button>
+        <button class="pill" onclick="filterGenre('Amapiano', this)">Amapiano</button>
+        <button class="pill" onclick="filterGenre('Hip-Hop', this)">Hip-Hop</button>
+        <button class="pill" onclick="filterGenre('DJ Mix', this)">DJ Mix</button>
       </div>
 
-      <div class="filter-group">
-        <span class="filter-label">Genre:</span>
-        <div class="chip-row" id="genreChips">
-          <button type="button" class="chip active" data-genre="All">All Genres</button>
-          <button type="button" class="chip" data-genre="Afrobeat">Afrobeat</button>
-          <button type="button" class="chip" data-genre="Dancehall">Dancehall</button>
-          <button type="button" class="chip" data-genre="Amapiano">Amapiano</button>
-          <button type="button" class="chip" data-genre="Gospel">Gospel</button>
-          <button type="button" class="chip" data-genre="Worship">Worship</button>
-          <button type="button" class="chip" data-genre="Reggae">Reggae</button>
-          <button type="button" class="chip" data-genre="Hip-Hop">Hip-Hop</button>
-          <button type="button" class="chip" data-genre="R&B / Zouk">R&amp;B / Zouk</button>
-          <button type="button" class="chip" data-genre="Traditional / Cultural">Traditional / Cultural</button>
-          <button type="button" class="chip" data-genre="DJ Mix">DJ Mix</button>
-        </div>
+      <div class="section-head">
+        <h2>Trending &amp; Latest Releases</h2>
+        <a href="#music" onclick="showSection('music')">View All &rarr;</a>
       </div>
+      <div id="homeTracksList" class="track-list"></div>
+
+      <div class="section-head">
+        <h2>Curated Playlists &amp; Albums</h2>
+        <a href="#albums" onclick="showSection('albums')">All Albums &rarr;</a>
+      </div>
+      <div id="homeAlbumsGrid" class="card-grid"></div>
+
+      <div class="section-head">
+        <h2>Latest Entertainment News</h2>
+        <a href="#news" onclick="showSection('news')">Read Blog &rarr;</a>
+      </div>
+      <div id="homeNewsGrid" class="card-grid"></div>
     </section>
 
-    <div id="statusBanner" class="status-banner" role="status">Loading latest tracks from NileSongs.com...</div>
-<!-- TOP AD / PROMO BANNER -->
-<div class="ad-banner-slot" id="ad-top-banner">
-  <span class="ad-label">Sponsored Promotion</span>
-  <!-- REPLACE THIS LINK WITH ADSTERRA / ADSENSE SCRIPT LATER -->
-  <a class="ad-promo-box" href="https://wa.me/256776459209" target="_blank" rel="noopener">
-    🎵 Promote Your New Song, Video, or Event Here!
-    <small>Reach listeners across West Nile &amp; Worldwide — Tap to book via WhatsApp (+256 776 459209)</small>
-  </a>
-</div>
-<!-- NEW SONGS VIEW -->
-<section id="view-new-songs" class="view-section hidden">
-  <div class="section-header">
-    <h2>🔥 Latest &amp; New Songs (MP3)</h2>
-    <span class="badge">Fresh Releases</span>
-  </div>
-  <div id="newSongsGrid" class="tracks-grid"></div>
-</section>
+    <!-- ALL MUSIC SECTION -->
+    <section id="sec-music" class="page-section">
+      <h2>All Music Downloads (MP3 &amp; Audio)</h2>
+      <div id="allMusicList" class="track-list"></div>
+    </section>
 
-<!-- EVENTS VIEW -->
-<section id="view-events" class="view-section hidden">
-  <div class="section-header">
-    <h2>🎉 Upcoming Concerts &amp; Events</h2>
-    <span class="badge">West Nile &amp; Uganda</span>
-  </div>
-  <div id="allEventsGrid" class="events-grid"></div>
-</section>
-    <!-- HOME VIEW -->
-    <div id="view-home" class="page-view active">
-      <section class="content-block">
-        <div class="section-head">
-          <h2>🔥 Trending Now</h2>
-          <a href="#charts" class="see-all" data-nav="charts">Full Top Charts →</a>
-        </div>
-        <div id="trendingGrid" class="track-grid"></div>
-      </section>
-
-      <section class="content-block">
-        <div class="section-head">
-          <h2>🆕 Latest Releases &amp; Fresh Music</h2>
-          <a href="#music" class="see-all" data-nav="music">All Audio Tracks →</a>
-        </div>
-        <div id="latestReleasesGrid" class="track-grid"></div>
-      </section>
-
-      <section class="content-block">
-        <div class="section-head">
-          <h2>🎤 Featured Artists</h2>
-          <a href="#artists" class="see-all" data-nav="artists">All Artists →</a>
-        </div>
-        <div id="featuredArtistsGrid" class="artist-grid"></div>
-      </section>
-        <section class="content-block">
-  <div class="section-header">
-    <h2>🎟️ Upcoming Events &amp; Shows</h2>
-    <button class="link-btn" data-nav="events">All Events →</button>
-  </div>
-  <div id="homeEventsGrid" class="events-grid"></div>
-</section>
-<!-- MID-PAGE AD / PROMO BANNER -->
-<div class="ad-banner-slot" id="ad-mid-banner">
-  <span class="ad-label">Advertisement</span>
-  <!-- PASTE ADSTERRA / ADSENSE BANNER CODE BELOW -->
-  <a class="ad-promo-box" href="https://wa.me/256776459209" target="_blank" rel="noopener">
-    📢 Advertise Your Business, Club, or Concert on NileSongs.com
-    <small>Affordable weekly &amp; monthly banner rates — Contact Admin on WhatsApp</small>
-  </a>
-</div>
-
-      <section class="content-block">
-        <div class="section-head">
-          <h2>🎬 Latest Videos (MP4 &amp; 3GP)</h2>
-          <a href="#videos" class="see-all" data-nav="videos">All Videos →</a>
-        </div>
-        <div id="latestVideosGrid" class="track-grid"></div>
-      </section>
-    </div>
-
-    <!-- MUSIC VIEW -->
-    <div id="view-music" class="page-view">
-      <section class="content-block">
-        <div class="section-head">
-          <h2>🎵 Fresh Music &amp; MP3 Downloads</h2>
-          <span id="musicCountBadge" class="count-badge">0 Songs</span>
-        </div>
-        <div id="allMusicGrid" class="track-grid"></div>
-      </section>
-    </div>
-
-    <!-- VIDEOS VIEW -->
-    <div id="view-videos" class="page-view">
-      <section class="content-block">
-        <div class="section-head">
-          <h2>🎬 Music Videos (MP4 &amp; Button-Phone 3GP)</h2>
-          <span id="videoCountBadge" class="count-badge">0 Videos</span>
-        </div>
-        <div id="allVideosGrid" class="track-grid"></div>
-      </section>
-    </div>
-
-    <!-- ARTISTS VIEW -->
-    <div id="view-artists" class="page-view">
-      <section class="content-block">
-        <div class="section-head">
-          <h2>🎤 Featured &amp; Regional Artists</h2>
-          <span id="artistCountBadge" class="count-badge">0 Artists</span>
-        </div>
-        <div id="allArtistsGrid" class="artist-grid"></div>
-      </section>
-    </div>
-
-    <!-- CHARTS VIEW -->
-    <div id="view-charts" class="page-view">
-      <section class="content-block">
-        <div class="section-head">
-          <h2>🏆 NileSongs Top 20 Charts</h2>
-          <span class="count-badge">Ranked by Downloads</span>
-        </div>
-        <div id="chartsList" class="chart-list"></div>
-      </section>
-    </div>
-
-    <!-- ABOUT VIEW -->
-    <div id="view-about" class="page-view">
-      <section class="info-card">
-        <h2>About NileSongs.com</h2>
-        <p><strong>NileSongs.com</strong> is the premier digital music and video hub dedicated to promoting artists from <strong>West Nile (Arua, Nebbi, Yumbe, Koboko, Madi-Okollo, Adjumani, Moyo, Zombo, Maracha, Pakwach, Obongi, and Terego)</strong>, across Uganda, and throughout Africa.</p>
-        <p>Our platform is specially engineered to work smoothly on both <strong>button phones (Opera Mini, KaiOS, and feature phones)</strong> with direct 1-click MP3 &amp; 3GP downloads, as well as <strong>smartphones and computers</strong> with high-speed streaming and automatic album art embedding.</p>
-        <ul class="info-list">
-          <li><strong>100% Free Downloads:</strong> Direct MP3 audio, MP4 HD video, and lightweight 3GP video support.</li>
-          <li><strong>Regional &amp; Genre Discovery:</strong> Browse hits by district, country, and genre including Afrobeat, Dancehall, Amapiano, Gospel, Worship, Reggae, Hip-Hop, R&amp;B/Zouk, Traditional/Cultural, and DJ Mixes.</li>
-          <li><strong>Artist Promotion:</strong> Helping upcoming and established creators reach fans worldwide.</li>
-        </ul>
-      </section>
-    </div>
-
-    <!-- CONTACT VIEW -->
-    <div id="view-contact" class="page-view">
-      <section class="info-card">
-        <h2>Contact &amp; Music Upload Desk</h2>
-        <p>Want your song, album, DJ mix, or music video featured on <strong>NileSongs.com</strong>? Reach out to our official upload desk directly via WhatsApp, phone call, or email.</p>
-        <div class="contact-boxes">
-          <div class="contact-item">
-            <h3>📞 Direct Call &amp; WhatsApp</h3>
-            <p><a href="https://wa.me/256776459209" target="_blank" rel="noopener">+256 776 459 209</a></p>
-          </div>
-          <div class="contact-item">
-            <h3>📧 Official Email</h3>
-            <p><a href="mailto:munguciamos85@gmail.com">munguciamos85@gmail.com</a></p>
-          </div>
-          <div class="contact-item">
-            <h3>📱 Social Media</h3>
-            <p>YouTube, TikTok &amp; Facebook: <strong>@Nilesongs</strong></p>
-          </div>
-        </div>
-        <h3>What to Send for Upload</h3>
-        <ul class="info-list">
-          <li>High-quality MP3 audio or MP4/3GP video file</li>
-          <li>Artist stage name, song title, genre, and district/region</li>
-          <li>Official cover photo (optional—we generate branded NileSongs cover art automatically if none is provided)</li>
-        </ul>
-      </section>
-    </div>
-
-    <!-- TERMS VIEW -->
-    <div id="view-terms" class="page-view">
-      <section class="info-card">
-        <h2>Terms of Use</h2>
-        <p>By accessing and downloading media from <strong>NileSongs.com</strong>, you agree to the following terms:</p>
-        <ul class="info-list">
-          <li><strong>Personal Use Only:</strong> All MP3, MP4, and 3GP files provided on NileSongs.com are for personal listening, viewing, and promotional sharing only. Commercial resale is prohibited.</li>
-          <li><strong>Artist &amp; Label Rights:</strong> Content is uploaded by authorized administrators on behalf of artists, managers, and promoters. If you are a copyright owner and wish to request removal or credit updates, contact us at <strong>+256 776 459 209</strong> or <strong>munguciamos85@gmail.com</strong>.</li>
-          <li><strong>Service Availability:</strong> NileSongs.com provides direct download links on an "as-is" basis across all mobile and desktop browsers.</li>
-        </ul>
-      </section>
-    </div>
-
-    <!-- PRIVACY VIEW -->
-    <div id="view-privacy" class="page-view">
-      <section class="info-card">
-        <h2>Privacy Policy</h2>
-        <p><strong>NileSongs.com</strong> respects your privacy and keeps data collection to an absolute minimum so our website stays fast on all devices:</p>
-        <ul class="info-list">
-          <li><strong>No Visitor Registration Required:</strong> Visitors can stream and download songs or videos freely without creating an account or sharing personal information.</li>
-          <li><strong>Local Preferences:</strong> We use basic browser storage only to remember your Light/Dark theme preference.</li>
-          <li><strong>Admin Security:</strong> Only authorized administrators sign in via encrypted authentication to manage uploads.</li>
-          <li><strong>Questions:</strong> For any privacy inquiries, contact <strong>munguciamos85@gmail.com</strong> or WhatsApp <strong>+256 776 459 209</strong>.</li>
-        </ul>
-      </section>
-    </div>
-
-    <!-- ADMIN UPLOADER SECTION -->
-    <section id="adminSection" class="admin-panel" aria-label="Admin Uploader">
-      <div class="admin-header">
-        <h2>🔐 Admin Uploader Panel</h2>
-        <span id="adminUserBadge" class="badge-locked">Signed Out</span>
+    <!-- TOP CHARTS SECTION -->
+    <section id="sec-charts" class="page-section">
+      <h2>Automated Top Charts (Ranked by Downloads)</h2>
+      <div class="chart-tabs">
+        <button class="pill active" onclick="renderCharts('top10', this)">Top 10 Trending</button>
+        <button class="pill" onclick="renderCharts('top100', this)">Top 100 Songs</button>
       </div>
+      <div id="chartsList" class="track-list"></div>
+    </section>
 
-      <form id="adminLoginForm" class="admin-form">
-        <p class="small-note">Authorized uploader login only. Public visitors can stream and download freely above.</p>
-        <div class="form-grid">
-          <input type="email" id="adminEmail" placeholder="Admin Email" required />
-          <input type="password" id="adminPassword" placeholder="Admin Password" required />
-        </div>
-        <button type="submit" class="btn btn-gold">Sign In as Admin</button>
+    <!-- ALBUMS, PLAYLISTS & DJ MIXES -->
+    <section id="sec-albums" class="page-section">
+      <h2>Albums, EPs, Curated Playlists &amp; DJ Mixes</h2>
+      <div id="albumsFullGrid" class="card-grid"></div>
+      <div id="albumDetailBox" class="detail-box hidden"></div>
+    </section>
+
+    <!-- LYRICS HUB SECTION -->
+    <section id="sec-lyrics" class="page-section">
+      <h2>Song Lyrics Directory</h2>
+      <p class="muted">Tap any song below to read full lyrics while listening or downloading.</p>
+      <div id="lyricsDirectoryList" class="track-list"></div>
+    </section>
+
+    <!-- VIDEOS SECTION -->
+    <section id="sec-videos" class="page-section">
+      <h2>Official Music Videos (MP4 &amp; 3GP)</h2>
+      <div id="videosList" class="card-grid"></div>
+    </section>
+
+    <!-- ARTISTS & PROFILE SECTION -->
+    <section id="sec-artists" class="page-section">
+      <h2>Featured Artists &amp; Hall of Fame</h2>
+      <div id="artistsGrid" class="artist-grid"></div>
+      <div id="artistProfileBox" class="detail-box hidden"></div>
+    </section>
+
+    <!-- NEWS & MUSIC REVIEWS SECTION -->
+    <section id="sec-news" class="page-section">
+      <h2>Music News, Gist &amp; Album Reviews</h2>
+      <div id="newsFullGrid" class="card-grid"></div>
+      <article id="newsReaderBox" class="detail-box hidden"></article>
+    </section>
+
+    <!-- ARTIST SELF-SUBMISSION PORTAL -->
+    <section id="sec-submit" class="page-section">
+      <h2>Submit Your Music to NileSongs.com</h2>
+      <p class="muted">Artists and managers can submit new songs, lyrics, and audio links for review and publication.</p>
+      <form id="artistSubmitForm" class="form-card" onsubmit="submitArtistTrack(event)">
+        <label>Artist / Stage Name *
+          <input type="text" id="subArtist" required placeholder="e.g. Pretty Banks" />
+        </label>
+        <label>Song Title *
+          <input type="text" id="subTitle" required placeholder="e.g. Bwentyo" />
+        </label>
+        <label>Genre
+          <select id="subGenre">
+            <option value="Afrobeat">Afrobeat</option>
+            <option value="Dancehall">Dancehall</option>
+            <option value="Gospel">Gospel</option>
+            <option value="Amapiano">Amapiano</option>
+            <option value="Hip-Hop">Hip-Hop</option>
+            <option value="DJ Mix">DJ Mix</option>
+          </select>
+        </label>
+        <label>Region / District
+          <input type="text" id="subRegion" placeholder="e.g. West Nile - Arua / Madi-Okollo" />
+        </label>
+        <label>WhatsApp / Phone Number *
+          <input type="tel" id="subPhone" required placeholder="e.g. +256776459209" />
+        </label>
+        <label>Audio Link (Google Drive / Dropbox / Telegram) or Notes *
+          <textarea id="subNote" rows="3" required placeholder="Paste download link to your MP3/cover or promo details"></textarea>
+        </label>
+        <label>Song Lyrics (Optional - helps fans find your song on Google)
+          <textarea id="subLyrics" rows="5" placeholder="Paste full song lyrics here..."></textarea>
+        </label>
+        <button type="submit" class="btn-primary">Send Submission for Approval</button>
+        <p id="submitStatus" class="status-msg"></p>
       </form>
+    </section>
 
-      <div id="adminDashboard" class="hidden">
-        <div class="admin-bar">
-          <span>Logged in as <strong id="loggedAdminEmail"></strong></span>
-          <button type="button" id="adminLogoutBtn" class="btn btn-outline">Sign Out</button>
+    <!-- LEGAL, DMCA & PROMOTION SECTION -->
+    <section id="sec-legal" class="page-section">
+      <h2>Official Correspondence, Promotion &amp; DMCA</h2>
+      <div class="legal-grid">
+        <div class="form-card">
+          <h3>Music Promotion &amp; General Inquiries</h3>
+          <p>For featured placements, banner adverts, or event promotion:</p>
+          <p><strong>Email:</strong> <a href="mailto:munguciamos85@gmail.com">munguciamos85@gmail.com</a></p>
+          <p><strong>WhatsApp / Call:</strong> <a href="tel:+256776459209">+256 776 459 209</a></p>
         </div>
-<hr style="margin: 24px 0; border-color: rgba(148,163,184,0.25);" />
-<h3>🎟️ Upload New Event / Concert Poster</h3>
-<form id="eventUploadForm" class="admin-form">
-  <div class="form-grid">
-    <input type="text" id="eventTitle" placeholder="Event Name (e.g. High School Uniform Party) *" required />
-    <input type="text" id="eventDate" placeholder="Date & Time (e.g. Sat, Dec 19 • 8:00 PM) *" required />
-    <input type="text" id="eventVenue" placeholder="Venue & District (e.g. King Palace Pub, Kuluva) *" required />
-    <input type="text" id="eventFee" placeholder="Entry Fee (e.g. UGX 5,000 / Free)" />
-    <input type="text" id="eventWhatsapp" placeholder="Organizer WhatsApp (e.g. 256776459209)" />
-  </div>
-  <div class="upload-boxes" style="margin-top: 12px;">
-    <div class="upload-box">
-      <label>Event Poster Image (JPG / PNG) *</label>
-      <input type="file" id="eventPosterFile" accept="image/*" required />
-    </div>
-  </div>
-  <button type="submit" class="btn-primary" style="margin-top: 12px;">Publish Event Poster</button>
-  <p id="eventUploadStatus" class="status-text"></p>
-</form>
-
-<div id="adminEventsList" style="margin-top: 16px;"></div>
-
-        <form id="uploadTrackForm" class="admin-form">
-          <h3>Upload New Audio or Video</h3>
-          <div class="form-grid">
-            <input type="text" id="trackTitle" placeholder="Song / Video Title *" required />
-            <input type="text" id="trackArtist" placeholder="Artist Name *" required />
-
-            <select id="trackGenre" required>
-              <option value="Afrobeat">Genre: Afrobeat</option>
-              <option value="Dancehall">Genre: Dancehall</option>
-              <option value="Amapiano">Genre: Amapiano</option>
-              <option value="Gospel">Genre: Gospel</option>
-              <option value="Worship">Genre: Worship</option>
-              <option value="Reggae">Genre: Reggae</option>
-              <option value="Hip-Hop">Genre: Hip-Hop</option>
-              <option value="R&B / Zouk">Genre: R&amp;B / Zouk</option>
-              <option value="Traditional / Cultural">Genre: Traditional / Cultural</option>
-              <option value="DJ Mix">Genre: DJ Mix</option>
-            </select>
-
-            <select id="trackRegion" required>
-              <option value="West Nile">Region: West Nile (Uganda)</option>
-              <option value="Central Uganda">Region: Central Uganda</option>
-              <option value="Northern Uganda">Region: Northern Uganda</option>
-              <option value="Eastern Uganda">Region: Eastern Uganda</option>
-              <option value="Western Uganda">Region: Western Uganda</option>
-              <option value="Kenya">Country: Kenya</option>
-              <option value="Tanzania">Country: Tanzania</option>
-              <option value="South Sudan">Country: South Sudan</option>
-              <option value="DR Congo">Country: DR Congo</option>
-              <option value="Nigeria">Country: Nigeria</option>
-              <option value="South Africa">Country: South Africa</option>
-              <option value="Jamaica / Global">Country: Jamaica / Global</option>
-            </select>
-
-            <select id="trackDistrict">
-              <option value="">West Nile District (Optional)</option>
-              <option value="Arua">Arua</option>
-              <option value="Madi-Okollo">Madi-Okollo</option>
-              <option value="Nebbi">Nebbi</option>
-              <option value="Yumbe">Yumbe</option>
-              <option value="Koboko">Koboko</option>
-              <option value="Adjumani">Adjumani</option>
-              <option value="Moyo">Moyo</option>
-              <option value="Zombo">Zombo</option>
-              <option value="Maracha">Maracha</option>
-              <option value="Pakwach">Pakwach</option>
-              <option value="Obongi">Obongi</option>
-              <option value="Terego">Terego</option>
-            </select>
-
-            <select id="trackType" required>
-              <option value="audio">Media Type: Audio (MP3)</option>
-              <option value="video">Media Type: Video (MP4 / 3GP)</option>
-            </select>
-          </div>
-
-          <div class="file-inputs">
-            <label class="file-box">
-              <span>Main Audio/Video File (MP3, MP4, or 3GP) *</span>
-              <input type="file" id="mediaFile" accept=".mp3,.mp4,.3gp,audio/*,video/*" required />
-            </label>
-            <label class="file-box">
-              <span>Lightweight 3GP Video Version (Optional for Button Phones)</span>
-              <input type="file" id="video3gpFile" accept=".3gp,video/3gpp" />
-            </label>
-            <label class="file-box">
-              <span>Custom Cover Image (Optional — uses NileSongs Genre Cover if blank)</span>
-              <input type="file" id="coverFile" accept="image/*" />
-            </label>
-          </div>
-
-          <button type="submit" id="uploadSubmitBtn" class="btn btn-gold">Publish to NileSongs.com</button>
-          <p id="uploadStatus" class="status-text"></p>
-        </form>
-              <hr style="border-color: rgba(255,255,255,0.1); margin: 24px 0;" />
-      <h3>🗑️ Manage &amp; Delete Uploaded Tracks</h3>
-      <p class="small-note">Only visible to signed-in admins. Deleting here removes the track from NileSongs.com immediately.</p>
-      <div id="adminTracksList" style="display: flex; flex-direction: column; gap: 10px; margin-top: 12px;"></div>
+        <div class="form-card">
+          <h3>Copyright Management &amp; DMCA Takedown</h3>
+          <p>NileSongs.com respects intellectual property rights. If you are a copyright owner and wish to claim or remove content, send your proof of ownership and track URL to:</p>
+          <p><strong>DMCA Desk:</strong> <a href="mailto:munguciamos85@https://gmail.com">munguciamos85@gmail.com</a></p>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <h3>NILESONGS.COM</h3>
-        <p>West Nile &amp; Africa's Latest Music, Videos &amp; Free MP3/MP4/3GP Downloads.</p>
-        <p class="footer-contact">Upload / WhatsApp: <a href="https://wa.me/256776459209" target="_blank" rel="noopener">+256 776 459 209</a> • Follow <strong>@Nilesongs</strong> on YouTube, TikTok &amp; Facebook</p>
-      </div>
-      <div class="footer-links">
-        <a href="#home" data-nav="home">Home</a>
-        <a href="#music" data-nav="music">Music</a>
-        <a href="#videos" data-nav="videos">Videos</a>
-        <a href="#artists" data-nav="artists">Artists</a>
-        <a href="#charts" data-nav="charts">Charts</a>
-        <a href="#about" data-nav="about">About</a>
-        <a href="#contact" data-nav="contact">Contact</a>
-        <a href="#terms" data-nav="terms">Terms</a>
-        <a href="#privacy" data-nav="privacy">Privacy</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>&copy; 2026 NileSongs.com. All Rights Reserved.</p>
-    </div>
-  </footer>
-
   <!-- STICKY AUDIO PLAYER -->
-  <div id="stickyPlayer" class="sticky-player hidden" role="region" aria-label="Audio Player">
-    <div class="container player-inner">
-      <img id="playerCover" src="cover-default.jpg" alt="Now Playing" class="player-cover" />
-      <div class="player-meta">
-        <strong id="playerTitle">Select a song</strong>
-        <span id="playerArtist">NileSongs.com</span>
-      </div>
-      <audio id="audioElement" controls preload="none"></audio>
-      <div class="player-controls">
-        <button type="button" id="prevTrackBtn" class="btn btn-sm" title="Previous">⏮</button>
-        <button type="button" id="nextTrackBtn" class="btn btn-sm" title="Next">⏭</button>
-        <button type="button" id="closePlayerBtn" class="btn btn-sm" title="Close">✕</button>
-      </div>
-    </div>
-  </div>
-</body>
-</html>
+  <div id="stickyPlayer" class="sticky-player hidden">
+    <div class="player-info">
