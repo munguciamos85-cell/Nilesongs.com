@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://munguciamos85-cell.github.io/Nilesongs.com/sitemap.xml
