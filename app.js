@@ -235,7 +235,8 @@ function renderTrackList(containerId, tracks) {
                 : `<button type="button" class="btn btn-cyan btn-sm" onclick="playTrackById('${track.id}')">▶ Play</button>`
             }
             <a href="${nativeDownloadUrl}" download="${escapeHtml(safeFilename)}" class="btn btn-gold btn-sm" onclick="handleSmartDownload(event, '${track.id}')">
-              ⬇ ${isVideo ? "MP4" : "MP3"}
+                            ⬇ Download ${isVideo ? "MP4" : "MP3"}
+
             </a>
             ${
               track.video_3gp_url
