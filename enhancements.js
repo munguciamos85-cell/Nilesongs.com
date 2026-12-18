@@ -1,15 +1,47 @@
 (function () {
   const WHATSAPP_NUMBER = "256776459209";
   const SITE_URL = "https://github.io";
+  const SUPABASE_URL = "https://supabase.co";
+  const SUPABASE_KEY = "sb_publishable_kNgELL8nUaLWCwBP-XwfCQ_6zf-6jow";
 
-  // 1. Clean underscores in song/video titles & inject A-Z filter + WhatsApp share buttons
-  function enhancePage() {
-    injectAZBar();
-    injectFloatingWhatsApp();
-    enhanceTrackCards();
+  // 1. Link manifest.json for Add-to-Home-Screen App Install
+  if (!document.querySelector('link[rel="manifest"]')) {
+    const link = document.createElement("link");
+    link.rel = "manifest";
+    link.href = "manifest.json";
+    document.head.appendChild(link);
   }
 
-  // Add A-Z Alphabet Quick Filter above track lists
+  let deferredPrompt = null;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    showInstallBanner();
+  });
+
+  function showInstallBanner() {
+    if (document.getElementById("nsInstallBar") || !deferredPrompt) return;
+    const bar = document.createElement("div");
+    bar.id = "nsInstallBar";
+    bar.style.cssText =
+      "background:#10b981;color:#000;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:0.84rem;z-index:110;position:relative;";
+    bar.innerHTML = `
+      <span>📲 Install NileSongs App on your phone for faster access!</span>
+      <div>
+        <button id="nsInstallNow" type="button" style="background:#070b14;color:#fff;border:none;padding:5px 12px;border-radius:999px;cursor:pointer;">Install</button>
+        <button id="nsInstallClose" type="button" style="background:transparent;color:#000;border:none;font-weight:800;margin-left:6px;cursor:pointer;">X</button>
+      </div>
+    `;
+    document.body.insertBefore(bar, document.body.firstChild);
+    document.getElementById("nsInstallNow").onclick = async () => {
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      bar.remove();
+    };
+    document.getElementById("nsInstallClose").onclick = () => bar.remove();
+  }
+
+  // 2. A-Z Alphabet Quick Filter
   function injectAZBar() {
     if (document.getElementById("azFilterBar")) return;
     const searchInput = document.querySelector('input[type="search"], #searchInput');
@@ -24,40 +56,101 @@
     label.style.cssText = "font-size:0.8rem;font-weight:700;color:var(--muted);margin-right:4px;";
     bar.appendChild(label);
 
-    const letters = ["ALL", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("")];
-    letters.forEach((ch) => {
+    ["ALL", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("")].forEach((ch) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.textContent = ch;
       btn.style.cssText = "padding:3px 8px;font-size:0.75rem;border-radius:6px;";
       if (ch === "ALL") btn.classList.add("active");
-
-      btn.addEventListener("click", () => {
+      btn.onclick = () => {
         bar.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        filterByLetter(ch);
-      });
+        const cards = document.querySelectorAll(
+          "#trendingList > div, #latestList > div, #musicList > div, #chartsList > div, .track-item"
+        );
+        cards.forEach((card) => {
+          const txt = (card.textContent || "").trim().toUpperCase();
+          card.style.display = ch === "ALL" || txt.startsWith(ch) || txt.includes(" " + ch) ? "" : "none";
+        });
+      };
       bar.appendChild(btn);
     });
 
     searchInput.parentElement.insertAdjacentElement("afterend", bar);
   }
 
-  function filterByLetter(letter) {
-    const cards = document.querySelectorAll(
-      "#trendingList > div, #latestList > div, #musicList > div, #chartsList > div, .track-item, .track-row"
-    );
-    cards.forEach((card) => {
-      const text = (card.textContent || "").trim().toUpperCase();
-      if (letter === "ALL" || text.startsWith(letter) || text.includes(" " + letter)) {
-        card.style.display = "";
-      } else {
-        card.style.display = "none";
-      }
-    });
+  // 3. Song of the Day Spotlight Card
+  function injectSongOfTheDay() {
+    if (document.getElementById("nsSongOfDay")) return;
+    const firstTrack = document.querySelector("#trendingList > div, #latestList > div, .track-item");
+    const main = document.querySelector("main");
+    if (!firstTrack || !main) return;
+
+    const box = document.createElement("section");
+    box.id = "nsSongOfDay";
+    box.style.cssText =
+      "border:1px solid #f59e0b;background:linear-gradient(135deg, rgba(245,158,11,0.12), rgba(16,185,129,0.10));";
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span style="background:#f59e0b;color:#000;font-weight:800;font-size:0.72rem;padding:3px 10px;border-radius:999px;text-transform:uppercase;">⭐ Song of the Day Spotlight</span>
+        <small style="color:var(--muted);">Updated Daily • NileSongs.com</small>
+      </div>
+    `;
+    const clone = firstTrack.cloneNode(true);
+    clone.style.marginBottom = "0";
+    box.appendChild(clone);
+    main.insertBefore(box, main.firstChild);
   }
 
-  // Clean underscores & add 1-Click WhatsApp Share + Format Badge to every track row
+  // 4. Upcoming Events & Concerts Section
+  async function injectEventsSection() {
+    if (document.getElementById("nsEventsSection")) return;
+    const main = document.querySelector("main");
+    if (!main) return;
+
+    const sec = document.createElement("section");
+    sec.id = "nsEventsSection";
+    sec.innerHTML = `
+      <h2>🎟️ Upcoming Concerts &amp; West Nile Events
+        <a href="https://wa.me{WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello NileSongs! I want to list my concert or event.")}" target="_blank" rel="noopener">+ List Event</a>
+      </h2>
+      <div id="nsEventsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;">
+        <div style="background:var(--bg);border:1px solid var(--border-light);border-radius:12px;padding:14px;">
+          <span style="background:#10b981;color:#000;font-size:0.7rem;font-weight:800;padding:2px 8px;border-radius:999px;">FEATURED SHOW</span>
+          <h3 style="margin-top:8px;">The Wizgun ft. Signal Miles</h3>
+          <p style="font-size:0.85rem;color:var(--muted);margin:4px 0;">📍 Universe Lounge Kuluva (Arua) &amp; Adrieloz Pub (Odia)</p>
+          <p style="font-size:0.82rem;margin-bottom:10px;">🎟️ Early Bird: UGX 5,000 | Gate: 7,000 | VIP: 20,000 | Table of 4: 100,000</p>
+          <a href="https://wa.me{WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello NileSongs! I want to book tickets for The Wizgun & Signal Miles show.")}" target="_blank" rel="noopener" class="btn-primary" style="padding:6px 14px;border-radius:999px;font-size:0.8rem;">Book Ticket on WhatsApp</a>
+        </div>
+      </div>
+    `;
+
+    const aboutSec = Array.from(main.querySelectorAll("section")).find((s) =>
+      /about/i.test(s.querySelector("h2")?.textContent || "")
+    );
+    if (aboutSec) main.insertBefore(sec, aboutSec);
+    else main.appendChild(sec);
+
+    if (window.supabase && SUPABASE_KEY.startsWith("sb_")) {
+      try {
+        const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        const { data } = await client.from("events").select("*").order("created_at", { ascending: false });
+        if (data && data.length) {
+          document.getElementById("nsEventsGrid").innerHTML = data.map((ev) => `
+            <div style="background:var(--bg);border:1px solid var(--border-light);border-radius:12px;padding:14px;">
+              <span style="background:#f59e0b;color:#000;font-size:0.7rem;font-weight:800;padding:2px 8px;border-radius:999px;">${ev.event_date || "Upcoming"}</span>
+              <h3 style="margin-top:8px;">${ev.headliner || ""} — ${ev.title || ""}</h3>
+              <p style="font-size:0.85rem;color:var(--muted);margin:4px 0;">📍 ${ev.venue || ""}</p>
+              <p style="font-size:0.82rem;margin-bottom:10px;">🎟️ ${ev.ticket_info || "Contact for entry details"}</p>
+              <a href="https://wa.me{WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello NileSongs! Ticket inquiry for: " + (ev.headliner || ev.title))}" target="_blank" rel="noopener" class="btn-primary" style="padding:6px 14px;border-radius:999px;font-size:0.8rem;">Book / Inquire</a>
+            </div>
+          `).join("");
+        }
+      } catch (e) {}
+    }
+  }
+
+  // 5. Clean Underscores, Format Badges, Lyrics Pop-up & WhatsApp Share
   function enhanceTrackCards() {
     const rows = document.querySelectorAll(
       "#trendingList > div, #latestList > div, #musicList > div, #chartsList > div, .track-item, .track-row"
@@ -67,66 +160,40 @@
       if (row.dataset.nsEnhanced === "1") return;
       row.dataset.nsEnhanced = "1";
 
-      // Clean underscores in text nodes (e.g., Sensational__Official_Video -> Sensational Official Video)
       row.querySelectorAll("strong, b, h3, h4, .track-title, div").forEach((el) => {
         if (el.children.length === 0 && el.textContent.includes("_")) {
           el.textContent = el.textContent.replace(/_+/g, " ").replace(/\s+/g, " ").trim();
         }
       });
 
-      // Add Format Badge (MP3 / 3GP) if download link exists
       const dlLink = row.querySelector("a[download], a[href*='download']");
+      const titleGuess = (row.querySelector("strong, b, .track-title")?.textContent || "Track").trim();
+
       if (dlLink && !row.querySelector(".ns-format-badge")) {
         const isVideo = /\.(mp4|3gp)/i.test(dlLink.href || dlLink.textContent);
         const badge = document.createElement("span");
         badge.className = "ns-format-badge";
         badge.textContent = isVideo ? "MP4 / 3GP" : "MP3 • HQ";
         badge.style.cssText =
-          "font-size:0.7rem;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(16,185,129,0.16);color:#10b981;border:1px solid rgba(16,185,129,0.35);margin-left:6px;";
+          "font-size:0.7rem;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(16,185,129,0.16);color:#10b981;border:1px solid rgba(16,185,129,0.35);margin:2px;";
         dlLink.parentElement.insertBefore(badge, dlLink);
       }
 
-      // Add 1-Click WhatsApp Share button
+      if (!row.querySelector(".ns-lyrics-btn")) {
+        const lyrBtn = document.createElement("button");
+        lyrBtn.type = "button";
+        lyrBtn.className = "ns-lyrics-btn";
+        lyrBtn.textContent = "Lyrics";
+        lyrBtn.onclick = () => openLyricsPopup(titleGuess);
+        const actionTarget = dlLink ? dlLink.parentElement : row;
+        actionTarget.appendChild(lyrBtn);
+      }
+
       if (!row.querySelector(".ns-wa-btn")) {
-        const titleGuess = (row.querySelector("strong, b, .track-title")?.textContent || "New Hit").trim();
         const shareText = encodeURIComponent(
-          `🎵 Download "${titleGuess}" free on NileSongs.com (West Nile & Africa's Latest Music): ${SITE_URL}`
+          `🎵 Download "${titleGuess}" free on NileSongs.com: ${SITE_URL}`
         );
         const waBtn = document.createElement("a");
         waBtn.className = "ns-wa-btn";
         waBtn.href = `https://wa.me{shareText}`;
         waBtn.target = "_blank";
-        waBtn.rel = "noopener";
-        waBtn.textContent = "WhatsApp";
-        waBtn.style.cssText =
-          "background:#25D366;color:#000;font-weight:700;font-size:0.78rem;padding:6px 12px;border-radius:999px;display:inline-flex;align-items:center;margin:2px;";
-
-        const actionTarget = dlLink ? dlLink.parentElement : row;
-        actionTarget.appendChild(waBtn);
-      }
-    });
-  }
-
-  // Floating WhatsApp Music Submit / Promo Button
-  function injectFloatingWhatsApp() {
-    if (document.getElementById("nsFloatWa")) return;
-    const btn = document.createElement("a");
-    btn.id = "nsFloatWa";
-    btn.href = `https://wa.me{WHATSAPP_NUMBER}?text=${encodeURIComponent(
-      "Hello NileSongs.com! I want to submit my song / book promotion."
-    )}`;
-    btn.target = "_blank";
-    btn.rel = "noopener";
-    btn.textContent = "💬 Submit / WhatsApp";
-    btn.style.cssText =
-      "position:fixed;right:14px;bottom:78px;z-index:95;background:#25D366;color:#000;font-weight:800;font-size:0.82rem;padding:9px 14px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,0.45);";
-    document.body.appendChild(btn);
-  }
-
-  // Re-run whenever Supabase finishes rendering tracks
-  const observer = new MutationObserver(() => enhanceTrackCards());
-  document.addEventListener("DOMContentLoaded", () => {
-    enhancePage();
-    observer.observe(document.body, { childList: true, subtree: true });
-  });
-})();
