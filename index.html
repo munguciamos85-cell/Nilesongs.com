@@ -121,7 +121,23 @@
     <small>Reach listeners across West Nile &amp; Worldwide — Tap to book via WhatsApp (+256 776 459209)</small>
   </a>
 </div>
+<!-- NEW SONGS VIEW -->
+<section id="view-new-songs" class="view-section hidden">
+  <div class="section-header">
+    <h2>🔥 Latest &amp; New Songs (MP3)</h2>
+    <span class="badge">Fresh Releases</span>
+  </div>
+  <div id="newSongsGrid" class="tracks-grid"></div>
+</section>
 
+<!-- EVENTS VIEW -->
+<section id="view-events" class="view-section hidden">
+  <div class="section-header">
+    <h2>🎉 Upcoming Concerts &amp; Events</h2>
+    <span class="badge">West Nile &amp; Uganda</span>
+  </div>
+  <div id="allEventsGrid" class="events-grid"></div>
+</section>
     <!-- HOME VIEW -->
     <div id="view-home" class="page-view active">
       <section class="content-block">
@@ -147,6 +163,13 @@
         </div>
         <div id="featuredArtistsGrid" class="artist-grid"></div>
       </section>
+        <section class="content-block">
+  <div class="section-header">
+    <h2>🎟️ Upcoming Events &amp; Shows</h2>
+    <button class="link-btn" data-view="events">All Events →</button>
+  </div>
+  <div id="homeEventsGrid" class="events-grid"></div>
+</section>
 <!-- MID-PAGE AD / PROMO BANNER -->
 <div class="ad-banner-slot" id="ad-mid-banner">
   <span class="ad-label">Advertisement</span>
@@ -300,6 +323,27 @@
           <span>Logged in as <strong id="loggedAdminEmail"></strong></span>
           <button type="button" id="adminLogoutBtn" class="btn btn-outline">Sign Out</button>
         </div>
+<hr style="margin: 24px 0; border-color: rgba(148,163,184,0.25);" />
+<h3>🎟️ Upload New Event / Concert Poster</h3>
+<form id="eventUploadForm" class="admin-form">
+  <div class="form-grid">
+    <input type="text" id="eventTitle" placeholder="Event Name (e.g. High School Uniform Party) *" required />
+    <input type="text" id="eventDate" placeholder="Date & Time (e.g. Sat, Dec 19 • 8:00 PM) *" required />
+    <input type="text" id="eventVenue" placeholder="Venue & District (e.g. King Palace Pub, Kuluva) *" required />
+    <input type="text" id="eventFee" placeholder="Entry Fee (e.g. UGX 5,000 / Free)" />
+    <input type="text" id="eventWhatsapp" placeholder="Organizer WhatsApp (e.g. 256776459209)" />
+  </div>
+  <div class="upload-boxes" style="margin-top: 12px;">
+    <div class="upload-box">
+      <label>Event Poster Image (JPG / PNG) *</label>
+      <input type="file" id="eventPosterFile" accept="image/*" required />
+    </div>
+  </div>
+  <button type="submit" class="btn-primary" style="margin-top: 12px;">Publish Event Poster</button>
+  <p id="eventUploadStatus" class="status-text"></p>
+</form>
+
+<div id="adminEventsList" style="margin-top: 16px;"></div>
 
         <form id="uploadTrackForm" class="admin-form">
           <h3>Upload New Audio or Video</h3>
