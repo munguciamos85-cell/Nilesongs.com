@@ -1102,3 +1102,146 @@ a[download]:hover, .download-btn:hover {
   text-align: center !important;
   white-space: nowrap !important;
 }
+/* =========================================================
+   NILESONGS.COM — EXACT MDUNDO "POPULAR ARTISTS" & TRACK BOXES
+   ========================================================= */
+
+/* 1. Dark Rounded Section Wrapper (Matches Mdundo Outer Container) */
+main section,
+.content-section {
+  background: #0d1219 !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 18px !important;
+  padding: 20px 22px !important;
+  margin: 22px auto !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* 2. Section Header Bar ("Popular Artists" + "Show all" Pill) */
+main section h2 {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  font-size: 1.35rem !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+  border-left: none !important;
+  padding-left: 0 !important;
+  margin: 0 0 18px 0 !important;
+}
+
+main section h2 a {
+  background: #1c2430 !important;
+  color: #e2e8f0 !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  padding: 7px 16px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  text-decoration: none !important;
+  transition: background 0.2s ease, transform 0.2s ease !important;
+}
+
+main section h2 a:hover {
+  background: #10b981 !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+/* 3. Force 4-Across Side-by-Side Square Boxes on Desktop/Tablet */
+main section > div:not(.promo-banner):not(.ad-banner):not(.filter-bar) {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)) !important;
+  gap: 20px !important;
+  align-items: start !important;
+}
+
+/* 4. Clean Borderless Mdundo Card Style (Photo on Top, Text Below) */
+main section > div > div {
+  position: relative !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  border-radius: 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  transition: transform 0.25s ease !important;
+}
+
+main section > div > div:hover {
+  transform: translateY(-4px) !important;
+}
+
+/* 5. Perfect Square Cover Photo with Rounded Corners */
+main section > div > div img {
+  width: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  height: auto !important;
+  max-height: 240px !important;
+  object-fit: cover !important;
+  border-radius: 14px !important;
+  margin-bottom: 10px !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45) !important;
+  transition: filter 0.25s ease !important;
+}
+
+main section > div > div:hover img {
+  filter: brightness(1.08);
+}
+
+/* 6. Floating Mdundo Translucent Circle Play Button on Cover Photo */
+main section > div > div::after {
+  content: "▶";
+  position: absolute;
+  top: 145px;
+  right: 12px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(20, 24, 30, 0.72);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 3px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+main section > div > div:hover::after {
+  background: #10b981;
+  transform: scale(1.08);
+}
+
+/* 7. Bold White Title & Subtle Subtitle Below the Cover */
+main section > div > div h3,
+main section > div > div h4,
+main section > div > div strong {
+  font-size: 0.98rem !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  margin: 2px 0 4px 0 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+main section > div > div p,
+main section > div > div small {
+  font-size: 0.8rem !important;
+  color: #94a3b8 !important;
+  margin: 0 0 8px 0 !important;
+}
+
+/* 8. Sleek Download & Play Action Pills Under Each Card */
+main section > div > div a,
+main section > div > div button {
+  border-radius: 999px !important;
+  font-size: 0.76rem !important;
+  font-weight: 700 !important;
+  padding: 6px 12px !important;
+  margin-top: 4px !important;
+}
