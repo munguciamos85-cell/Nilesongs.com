@@ -1717,3 +1717,193 @@ input[placeholder*="Search"] {
   background: #1f2937 !important;
   color: #10b981 !important;
 }
+/* =========================================================
+   NILESONGS.COM — DARK CARD SEARCH & WRAPPING PILL FILTERS
+   ========================================================= */
+
+/* 1. Outer Dark Slate Filter Container */
+#home .filters,
+.filters-container,
+.search-filter-box {
+  background: #0d131d !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 14px !important;
+  padding: 18px 20px !important;
+  margin: 16px auto 22px auto !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Remove any accidental play icons inside filters */
+#home .filters::after,
+#home .filters *::after,
+.filter-group::after,
+.filter-group *::after,
+.filter-row::after,
+.filter-row *::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* 2. Top Search Input + Reset Button Row */
+.search-row,
+.search-bar,
+#home > div:first-of-type {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  margin-bottom: 16px !important;
+}
+
+#searchInput,
+input[type="search"],
+input[placeholder*="Search"] {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 42px !important;
+  padding: 0 16px !important;
+  border-radius: 8px !important;
+  background: #121822 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #e2e8f0 !important;
+  font-size: 0.9rem !important;
+  outline: none !important;
+}
+
+#searchInput:focus,
+input[placeholder*="Search"]:focus {
+  border-color: #22d3ee !important;
+  box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.2) !important;
+}
+
+#resetFilters,
+button#resetBtn,
+.reset-btn {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  height: 42px !important;
+  padding: 0 20px !important;
+  border-radius: 8px !important;
+  background: #161e2b !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #f8fafc !important;
+  font-weight: 700 !important;
+  font-size: 0.86rem !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+#resetFilters:hover,
+button#resetBtn:hover {
+  background: #1e293b !important;
+  border-color: #22d3ee !important;
+}
+
+/* 3. Filter Sections (REGION / COUNTRY, WEST NILE DISTRICT, GENRE) */
+.filter-row,
+.filter-group,
+.filter-block {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 0 14px 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+  width: 100% !important;
+  overflow: visible !important;
+}
+
+/* Small Uppercase Grey-Blue Headings Above Each Pill Row */
+.filter-row > label,
+.filter-row > span:first-child,
+.filter-group > label,
+.filter-group > span:first-child,
+.filter-label {
+  display: block !important;
+  font-size: 0.74rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.7px !important;
+  text-transform: uppercase !important;
+  color: #8fa3bf !important;
+  margin: 0 !important;
+}
+
+/* Wrapping Horizontal Pill Containers */
+.filter-row > div,
+.filter-group > div,
+#regionFilters,
+#districtFilters,
+#genreFilters,
+.pill-group,
+.chip-group {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+/* 4. Individual Dark Rounded Pills */
+.filter-row button,
+.filter-group button,
+#regionFilters button,
+#districtFilters button,
+#genreFilters button,
+.pill-group button {
+  width: auto !important;
+  min-width: unset !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 7px 15px !important;
+  border-radius: 999px !important;
+  background: #161f2d !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #e2e8f0 !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.filter-row button:hover,
+.filter-group button:hover,
+#regionFilters button:hover,
+#districtFilters button:hover,
+#genreFilters button:hover {
+  background: #1f2b3d !important;
+  border-color: rgba(34, 211, 238, 0.5) !important;
+  color: #ffffff !important;
+}
+
+/* Highlighted Gold Border for ★ West Nile (UG) (2nd Button in Region Row) */
+#regionFilters button:nth-child(2),
+.filter-group:first-of-type button:nth-child(2) {
+  border: 1px solid #d97706 !important;
+  color: #fbbf24 !important;
+  background: rgba(217, 119, 6, 0.08) !important;
+}
+
+/* 5. Bright Cyan Active Pill ("All Regions", "All West Nile", "All Genres") */
+.filter-row button.active,
+.filter-group button.active,
+#regionFilters button.active,
+#districtFilters button.active,
+#genreFilters button.active {
+  background: linear-gradient(135deg, #22d3ee, #06b6d4) !important;
+  border-color: #22d3ee !important;
+  color: #06121e !important;
+  font-weight: 800 !important;
+  box-shadow: 0 3px 12px rgba(34, 211, 238, 0.35) !important;
+}
