@@ -810,3 +810,186 @@ body.light-mode section h2,
 body.light-mode .song-card h3 {
   color: #0f172a !important;
 }
+/* =========================================================
+   NILESONGS.COM — FULL MDUNDO-STYLE LAYOUT & CARD DESIGN
+   ========================================================= */
+
+/* 1. Filter Bars (Region, West Nile District & Genre) */
+.filter-group, .filters-section, .filter-bar {
+  background: rgba(19, 28, 40, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
+}
+
+/* Make Region & District buttons compact, sleek scrollable pills */
+.filter-pills, .region-filters, .district-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.filter-pills button, .region-filters button, .district-filters button {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #e2e8f0 !important;
+  padding: 6px 14px !important;
+  border-radius: 999px !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+}
+
+.filter-pills button:hover,
+.filter-pills button.active,
+.region-filters button.active,
+.district-filters button.active {
+  background: #10b981 !important;
+  border-color: #10b981 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+}
+
+/* 2. Mdundo-Style Colorful Genre Cards Row */
+.genre-filters {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)) !important;
+  gap: 12px !important;
+  margin-top: 12px !important;
+}
+
+.genre-filters button {
+  min-height: 92px !important;
+  border-radius: 14px !important;
+  border: none !important;
+  padding: 14px 12px !important;
+  font-size: 0.95rem !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+/* Mdundo Vibrant Gradient Palette for Each Genre Card */
+.genre-filters button:nth-child(1) { background: linear-gradient(135deg, #10b981, #065f46) !important; }
+.genre-filters button:nth-child(2) { background: linear-gradient(135deg, #3b389c, #1e1b4b) !important; }
+.genre-filters button:nth-child(3) { background: linear-gradient(135deg, #7c3aed, #3b0764) !important; }
+.genre-filters button:nth-child(4) { background: linear-gradient(135deg, #656d23, #2c310d) !important; }
+.genre-filters button:nth-child(5) { background: linear-gradient(135deg, #d97706, #78350f) !important; }
+.genre-filters button:nth-child(6) { background: linear-gradient(135deg, #0284c7, #0c4a6e) !important; }
+.genre-filters button:nth-child(7) { background: linear-gradient(135deg, #059669, #064e3b) !important; }
+.genre-filters button:nth-child(8) { background: linear-gradient(135deg, #dc2626, #7f1d1d) !important; }
+.genre-filters button:nth-child(9) { background: linear-gradient(135deg, #db2777, #831843) !important; }
+.genre-filters button:nth-child(10) { background: linear-gradient(135deg, #b45309, #451a03) !important; }
+.genre-filters button:nth-child(11) { background: linear-gradient(135deg, #4f46e5, #1e1b4b) !important; }
+
+.genre-filters button:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 12px 24px rgba(16, 185, 129, 0.35);
+}
+
+/* 3. Sponsored Promotion & Advertisement Banners */
+.promo-banner, .ad-banner, .sponsored-box {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.16), rgba(245, 158, 11, 0.14)) !important;
+  border: 1px solid rgba(16, 185, 129, 0.35) !important;
+  border-radius: 14px !important;
+  padding: 14px 20px !important;
+  margin: 20px 0 !important;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* 4. Section Headers ("🔥 Trending Now", "🆕 Latest Releases", etc.) */
+section h2 {
+  font-size: 1.3rem !important;
+  font-weight: 800 !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-left: 4px solid #10b981;
+  padding-left: 12px;
+  margin: 26px 0 16px 0 !important;
+}
+
+/* "Full Top Charts →" / "All Audio Tracks →" Pill Link */
+section h2 a, .section-link {
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+  background: rgba(255, 255, 255, 0.08);
+  color: #34d399 !important;
+  padding: 6px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  transition: all 0.2s ease;
+}
+
+section h2 a:hover {
+  background: #10b981;
+  color: #ffffff !important;
+}
+
+/* 5. Mdundo-Style Song, Video & Artist Card Grids */
+.cards-grid, .media-grid, .songs-grid, .videos-grid, .artists-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)) !important;
+  gap: 18px !important;
+}
+
+.media-card, .song-card, .video-card, .artist-card {
+  background: #131c28 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 14px !important;
+  padding: 12px !important;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+.media-card:hover, .song-card:hover, .video-card:hover, .artist-card:hover {
+  transform: translateY(-5px);
+  border-color: #10b981 !important;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.55);
+}
+
+.media-card img, .song-card img, .video-card img, .artist-card img {
+  width: 100% !important;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 10px !important;
+  margin-bottom: 10px;
+}
+
+/* 6. One-Tap MP3 / MP4 / 3GP Download Buttons */
+a[download], .download-btn, .btn-download {
+  display: inline-block;
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  font-size: 0.8rem !important;
+  padding: 7px 14px !important;
+  border-radius: 999px !important;
+  text-decoration: none !important;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+}
+
+a[download]:hover, .download-btn:hover {
+  filter: brightness(1.12);
+}
+
+/* 7. Bottom Sticky Audio Player Polish */
+.player-bar, #audioPlayerBar {
+  background: rgba(11, 18, 28, 0.95) !important;
+  backdrop-filter: blur(16px);
+  border-top: 2px solid #10b981 !important;
+  box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.6);
+}
