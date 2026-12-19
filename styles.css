@@ -1151,3 +1151,85 @@ a[download]:hover, .download-btn:hover {
 .ns-wa-share:hover {
   filter: brightness(1.1);
 }
+/* =========================================================
+   NILESONGS.COM — AI SMART MIX BAR & ADMIN PROMO GENERATOR
+   ========================================================= */
+.ns-ai-box {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(34, 211, 238, 0.08));
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin: 14px auto;
+  max-width: 1240px;
+}
+
+.ns-ai-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: #f8fafc;
+  font-size: 0.92rem;
+}
+
+.ns-ai-header small {
+  color: #34d399;
+  font-weight: 600;
+}
+
+.ns-ai-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ns-ai-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #131c28;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ns-ai-pill:hover,
+.ns-ai-pill.active {
+  background: #22d3ee;
+  color: #06131f;
+  border-color: #22d3ee;
+}
+
+.ns-ai-promo-tool {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ns-ai-gen-btn {
+  align-self: flex-start;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #10b981, #06b6d4);
+  color: #06131f;
+  font-weight: 800;
+  font-size: 0.84rem;
+  border: none;
+  cursor: pointer;
+}
+
+#ns-ai-promo-output {
+  width: 100%;
+  background: #0d131d;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  color: #e2e8f0;
+  padding: 10px 12px;
+  font-size: 0.84rem;
+  resize: vertical;
+}
