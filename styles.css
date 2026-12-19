@@ -600,3 +600,213 @@ body.light-mode header p, body.light header p {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+/* =========================================================
+   MDUNDO-INSPIRED GRID, PLAYLIST CARDS & DOWNLOAD LAYOUT
+   ========================================================= */
+
+/* 1. Main Content Container & Section Headings */
+main, .container, section {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 18px 20px;
+}
+
+section h2, .section-title {
+  font-size: 1.35rem !important;
+  font-weight: 700 !important;
+  color: #ffffff;
+  letter-spacing: 0.2px;
+  margin-bottom: 16px !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 2. Mdundo-Style Featured Mix / Genre Cards (Horizontal Row) */
+.genre-filters, .category-grid, .featured-playlists {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)) !important;
+  gap: 16px !important;
+  margin-bottom: 28px !important;
+}
+
+.genre-btn, .category-card, .playlist-card {
+  position: relative;
+  min-height: 155px;
+  padding: 20px 16px !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  font-size: 1.05rem !important;
+  text-align: center;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+  overflow: hidden;
+}
+
+/* Distinct Mdundo Gradient Colors per Card */
+.genre-btn:nth-child(1), .category-card:nth-child(1) {
+  background: linear-gradient(145deg, #3b389c, #1e1b4b) !important;
+}
+.genre-btn:nth-child(2), .category-card:nth-child(2) {
+  background: linear-gradient(145deg, #6d28d9, #3b0764) !important;
+}
+.genre-btn:nth-child(3), .category-card:nth-child(3) {
+  background: linear-gradient(145deg, #656d23, #2c310d) !important;
+}
+.genre-btn:nth-child(4), .category-card:nth-child(4) {
+  background: linear-gradient(145deg, #9a9f36, #3f4212) !important;
+}
+.genre-btn:nth-child(5), .category-card:nth-child(5) {
+  background: linear-gradient(145deg, #047857, #064e3b) !important;
+}
+.genre-btn:nth-child(6), .category-card:nth-child(6) {
+  background: linear-gradient(145deg, #b45309, #451a03) !important;
+}
+
+.genre-btn:hover, .category-card:hover, .playlist-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(16, 185, 129, 0.28);
+}
+
+/* 3. Song & Video Download Cards Grid */
+#songs-list, #music-grid, #videos-list, .songs-grid, .tracks-container {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
+  gap: 18px !important;
+}
+
+.song-card, .track-card, .media-card, .video-card {
+  background: #131c28 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 14px !important;
+  padding: 12px !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+.song-card:hover, .track-card:hover, .media-card:hover, .video-card:hover {
+  transform: translateY(-4px);
+  border-color: #10b981 !important;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5);
+}
+
+/* Cover Art & Floating Play Badge */
+.song-card img, .track-card img, .media-card img {
+  width: 100% !important;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 10px !important;
+  margin-bottom: 10px;
+}
+
+/* Track Title & Artist Subtitle */
+.song-card h3, .track-card h3, .song-title {
+  font-size: 0.98rem !important;
+  font-weight: 700 !important;
+  color: #f8fafc !important;
+  margin: 4px 0 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.song-card p, .track-card p, .artist-name {
+  font-size: 0.82rem !important;
+  color: #94a3b8 !important;
+  margin-bottom: 10px !important;
+}
+
+/* 4. Action Buttons Row (Play + Direct Download MP3/MP4/3GP) */
+.card-actions, .download-buttons, .song-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.card-actions a, .download-buttons a, .btn-download, a[download] {
+  flex: 1;
+  text-align: center;
+  padding: 7px 10px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  color: #ffffff !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+  transition: filter 0.2s ease !important;
+}
+
+.card-actions a:hover, .btn-download:hover, a[download]:hover {
+  filter: brightness(1.12);
+}
+
+.card-actions button, .btn-play {
+  padding: 7px 12px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+}
+
+.card-actions button:hover, .btn-play:hover {
+  background: #f59e0b !important;
+  color: #0b121c !important;
+  border-color: #f59e0b !important;
+}
+
+/* 5. Popular Artists Row (Mdundo Square Portrait Cards) */
+#artists-list, .artists-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important;
+  gap: 16px !important;
+}
+
+.artist-card {
+  background: #131c28 !important;
+  border-radius: 14px !important;
+  padding: 10px !important;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.25s ease;
+}
+
+.artist-card:hover {
+  transform: translateY(-4px);
+  border-color: #34d399;
+}
+
+.artist-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+
+/* 6. Light Mode Support */
+body.light-mode .song-card,
+body.light-mode .track-card,
+body.light-mode .artist-card,
+body.light .song-card {
+  background: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+body.light-mode section h2,
+body.light-mode .song-card h3 {
+  color: #0f172a !important;
+}
