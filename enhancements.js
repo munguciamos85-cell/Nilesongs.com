@@ -268,3 +268,93 @@ document.addEventListener("DOMContentLoaded", () => {
   const observer = new MutationObserver(() => injectWhatsAppButtons());
   observer.observe(document.body, { childList: true, subtree: true });
 });
+/* =========================================================
+   NILESONGS.COM — BUILT-IN AI RECOMMENDER & PROMO WRITER
+   ========================================================= */
+document.addEventListener("DOMContentLoaded", () => {
+  const siteUrl = window.location.origin + window.location.pathname;
+
+  // 1. Add "NileSongs AI Smart Mix" Bar above the Music/Trending section
+  const mainEl = document.querySelector("main") || document.body;
+  const firstSection = mainEl.querySelector("section");
+
+  if (firstSection && !document.getElementById("ns-ai-box")) {
+    const aiBox = document.createElement("div");
+    aiBox.id = "ns-ai-box";
+    aiBox.className = "ns-ai-box";
+    aiBox.innerHTML = `
+      <div class="ns-ai-header">
+        <span>🤖 <strong>NileSongs AI DJ:</strong> Instant Smart Mixes</span>
+        <small id="ns-ai-status">Ready to match your vibe</small>
+      </div>
+      <div class="ns-ai-pills">
+        <button type="button" class="ns-ai-pill active" data-vibe="all">✨ All Tracks</button>
+        <button type="button" class="ns-ai-pill" data-vibe="westnile">★ West Nile Hits</button>
+        <button type="button" class="ns-ai-pill" data-vibe="party">🔥 Party & Dance</button>
+        <button type="button" class="ns-ai-pill" data-vibe="chill">🎧 Afrobeat & Chill</button>
+        <button type="button" class="ns-ai-pill" data-vibe="gospel">🙏 Gospel & Worship</button>
+      </div>
+    `;
+    firstSection.parentNode.insertBefore(aiBox, firstSection);
+
+    const statusEl = aiBox.querySelector("#ns-ai-status");
+    aiBox.querySelectorAll(".ns-ai-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        aiBox.querySelectorAll(".ns-ai-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+
+        const vibe = pill.getAttribute("data-vibe");
+        const cards = document.querySelectorAll("#trendingGrid > div, #latestGrid > div, #musicGrid > div, #videosGrid > div, .song-card, .video-card, .card");
+        let matchCount = 0;
+
+        cards.forEach((card) => {
+          const text = (card.textContent || "").toLowerCase();
+          let show = false;
+
+          if (vibe === "all") show = true;
+          else if (vibe === "westnile") show = /west nile|arua|madi|nebbi|yumbe|koboko|adjumani|maracha|terego|obongi|pakwach|zombo/.test(text);
+          else if (vibe === "party") show = /dancehall|amapiano|dj mix|club|party|ragga|bongo/.test(text);
+          else if (vibe === "chill") show = /afrobeat|r&b|love|traditional|acoustic/.test(text);
+          else if (vibe === "gospel") show = /gospel|worship|praise|jesus|god|church/.test(text);
+
+          card.style.display = show ? "" : "none";
+          if (show) matchCount++;
+        });
+
+        statusEl.textContent = vibe === "all"
+          ? "Showing all tracks"
+          : `AI matched ${matchCount} track${matchCount === 1 ? "" : "s"}`;
+      });
+    });
+  }
+
+  // 2. Add "✨ AI Generate Promo Caption" Helper inside Admin Uploader Panel
+  const adminSection = document.querySelector("#adminSection, .admin-panel, form");
+  if (adminSection && !document.getElementById("ns-ai-promo-tool")) {
+    const promoWrap = document.createElement("div");
+    promoWrap.id = "ns-ai-promo-tool";
+    promoWrap.className = "ns-ai-promo-tool";
+    promoWrap.innerHTML = `
+      <button type="button" id="ns-gen-promo-btn" class="ns-ai-gen-btn">✨ AI Write WhatsApp / Facebook Promo Post</button>
+      <textarea id="ns-ai-promo-output" rows="4" readonly placeholder="Click the button above after typing Song Title & Artist to generate a viral promo caption..."></textarea>
+    `;
+    adminSection.appendChild(promoWrap);
+
+    document.getElementById("ns-gen-promo-btn").addEventListener("click", () => {
+      const inputs = Array.from(adminSection.querySelectorAll("input[type='text'], select"));
+      const title = inputs[0]?.value?.trim() || "New Hit Single";
+      const artist = inputs[1]?.value?.trim() || "West Nile Star";
+      const genre = inputs.find((el) => el.tagName === "SELECT")?.value || "Afrobeat";
+
+      const caption = `🚨 NEW RELEASE ALERT! 🚨\n🔥 "${title}" by ${artist} (${genre}) is OUT NOW!\n\n📲 Stream & Download Free MP3 / MP4 / 3GP on NileSongs.com:\n👉 ${siteUrl}\n\n#NileSongs #WestNileMusic #Arua #UgandaMusic #${artist.replace(/\s+/g, "")}`;
+      const output = document.getElementById("ns-ai-promo-output");
+      output.value = caption;
+      output.select();
+      navigator.clipboard?.writeText(caption);
+      document.getElementById("ns-gen-promo-btn").textContent = "✅ Copied Promo Post to Clipboard!";
+      setTimeout(() => {
+        document.getElementById("ns-gen-promo-btn").textContent = "✨ AI Write WhatsApp / Facebook Promo Post";
+      }, 3000);
+    });
+  }
+});
