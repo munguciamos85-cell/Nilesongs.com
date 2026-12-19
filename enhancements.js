@@ -436,15 +436,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     msgBox.scrollTop = msgBox.scrollHeight;
   });
-});
-/* =========================================================
+})/* =========================================================
    NILESONGS.COM — LIVE AI DJ CHATBOT WIDGET
    ========================================================= */
 (function () {
   function initNileSongsAI() {
     if (document.getElementById("ns-chat-toggle")) return;
 
-    const FUNCTION_URL = "https://supabase.co";
+    const FUNCTION_URL = "https://tlzeknoyuqybptybepjd.supabase.co/functions/v1/nilesongs-ai";
 
     const chatWrapper = document.createElement("div");
     chatWrapper.innerHTML = `
