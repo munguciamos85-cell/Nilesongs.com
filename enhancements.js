@@ -197,3 +197,74 @@
         waBtn.className = "ns-wa-btn";
         waBtn.href = `https://wa.me{shareText}`;
         waBtn.target = "_blank";
+/* =========================================================
+   NILESONGS.COM — WHATSAPP SHARE & A-Z QUICK ARTIST FILTER
+   ========================================================= */
+document.addEventListener("DOMContentLoaded", () => {
+  const siteUrl = window.location.origin + window.location.pathname;
+
+  // 1. Build A-Z Quick Filter Bar above the Music/Trending section
+  const searchInput = document.querySelector("#searchInput, input[type='search'], input[placeholder*='Search']");
+  if (searchInput && !document.getElementById("ns-az-bar")) {
+    const azBar = document.createElement("div");
+    azBar.id = "ns-az-bar";
+    azBar.className = "ns-az-bar";
+
+    const letters = ["ALL", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("")];
+    letters.forEach((letter) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = letter;
+      btn.className = letter === "ALL" ? "ns-az-btn active" : "ns-az-btn";
+
+      btn.addEventListener("click", () => {
+        azBar.querySelectorAll(".ns-az-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const cards = document.querySelectorAll("#trendingGrid > div, #latestGrid > div, #musicGrid > div, #videosGrid > div, .song-card, .video-card, .card");
+        cards.forEach((card) => {
+          const text = (card.textContent || "").trim().toUpperCase();
+          if (letter === "ALL" || text.startsWith(letter) || text.includes(" " + letter)) {
+            card.style.display = "";
+          } else {
+            card.style.display = "none";
+          }
+        });
+      });
+
+      azBar.appendChild(btn);
+    });
+
+    const filterParent = searchInput.closest("div")?.parentElement || searchInput.parentElement;
+    if (filterParent) {
+      filterParent.appendChild(azBar);
+    }
+  }
+
+  // 2. Automatically Add "Share on WhatsApp" Button to Every Song & Video Card
+  function injectWhatsAppButtons() {
+    const cards = document.querySelectorAll("#trendingGrid > div, #latestGrid > div, #musicGrid > div, #videosGrid > div, .song-card, .video-card, .card");
+    cards.forEach((card) => {
+      if (card.querySelector(".ns-wa-share")) return;
+
+      const titleEl = card.querySelector("h3, h4, strong, .song-title");
+      const title = titleEl ? titleEl.textContent.trim() : "this track";
+      const shareText = encodeURIComponent(`🔥 Download & Stream "${title}" free on NileSongs.com (West Nile & Uganda's Latest Hits): ${siteUrl}`);
+
+      const waBtn = document.createElement("a");
+      waBtn.href = `https://whatsapp.com{shareText}`;
+      waBtn.target = "_blank";
+      waBtn.rel = "noopener noreferrer";
+      waBtn.className = "ns-wa-share";
+      waBtn.textContent = "📲 WhatsApp";
+
+      const actionRow = card.querySelector(".actions, .btn-row, .card-actions, .download-buttons") || card;
+      actionRow.appendChild(waBtn);
+    });
+  }
+
+  // Run now and watch for new tracks loaded from Supabase
+  injectWhatsAppButtons();
+  const observer = new MutationObserver(() => injectWhatsAppButtons());
+  observer.observe(document.body, { childList: true, subtree: true });
+});
