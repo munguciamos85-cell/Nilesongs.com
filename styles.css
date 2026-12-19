@@ -1559,3 +1559,161 @@ button#resetBtn:hover {
   font-weight: 700 !important;
   box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4) !important;
 }
+/* =========================================================
+   NILESONGS.COM — DUAL HORIZONTAL STRIP BARS (BROWN & BLACK)
+   ========================================================= */
+
+/* 1. Kill Any Stray Play Triangles (▶) Inside Top Search & Filter Bars */
+#home::after,
+#home *::after,
+.filters::after,
+.filters *::after,
+[class*="filter"]::after,
+[class*="filter"] *::after,
+[id*="filter"]::after,
+[id*="filter"] *::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* 2. Search Input & Reset Button Bar */
+#searchInput,
+input[type="search"],
+input[placeholder*="Search"] {
+  height: 40px !important;
+  padding: 0 16px !important;
+  border-radius: 6px !important;
+  background: #141414 !important;
+  border: 1px solid #3a3a3a !important;
+  color: #ffffff !important;
+  font-size: 0.9rem !important;
+}
+
+/* 3. Convert Every Filter Box into a Full-Width Single-Line Horizontal Bar */
+.filter-row,
+.filter-group,
+.filter-block,
+[class*="filter-"] {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  overflow-x: auto !important;
+  scrollbar-width: none !important; /* Hides bulky scrollbar on Firefox */
+}
+
+.filter-row::-webkit-scrollbar,
+.filter-group::-webkit-scrollbar,
+[class*="filter-"]::-webkit-scrollbar {
+  display: none !important; /* Hides bulky scrollbar on Chrome/Mobile */
+}
+
+/* Hide "Region / Country:" & "West Nile District:" text labels so bars sit flush like the screenshot */
+.filter-row > label,
+.filter-row > span:first-child,
+.filter-group > label,
+.filter-group > span:first-child {
+  display: none !important;
+}
+
+/* Inner Button Wrappers Flow in a Single Horizontal Line */
+.filter-row > div,
+.filter-group > div,
+#regionFilters,
+#districtFilters,
+#genreFilters,
+.pill-group,
+.chip-group {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  width: max-content !important;
+  min-width: 100% !important;
+  gap: 4px !important;
+}
+
+/* 4. Top Strip Styling — Warm Brown Bar (#6b523b) with Bold White Uppercase Links */
+.filter-row:nth-of-type(1),
+.filter-group:nth-of-type(1),
+#genreFilters {
+  background: #6b523b !important;
+  border-bottom: 1px solid #4d3a29 !important;
+}
+
+.filter-row:nth-of-type(1) button,
+.filter-group:nth-of-type(1) button,
+#genreFilters button {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  font-size: 0.88rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.4px !important;
+  padding: 11px 18px !important;
+  white-space: nowrap !important;
+  width: auto !important;
+  display: inline-block !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+}
+
+.filter-row:nth-of-type(1) button:hover,
+.filter-row:nth-of-type(1) button.active,
+#genreFilters button:hover,
+#genreFilters button.active {
+  background: #4e3b29 !important;
+  color: #fbbf24 !important;
+}
+
+/* 5. Second & Third Strip Styling — Solid Jet-Black Bar (#000000) with Bold White Text */
+.filter-row:nth-of-type(2),
+.filter-row:nth-of-type(3),
+.filter-group:nth-of-type(2),
+.filter-group:nth-of-type(3),
+#regionFilters,
+#districtFilters {
+  background: #000000 !important;
+  border-bottom: 1px solid #222222 !important;
+}
+
+.filter-row:nth-of-type(2) button,
+.filter-row:nth-of-type(3) button,
+.filter-group:nth-of-type(2) button,
+.filter-group:nth-of-type(3) button,
+#regionFilters button,
+#districtFilters button {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  font-size: 0.86rem !important;
+  text-transform: none !important;
+  padding: 10px 18px !important;
+  white-space: nowrap !important;
+  width: auto !important;
+  display: inline-block !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+}
+
+.filter-row:nth-of-type(2) button:hover,
+.filter-row:nth-of-type(2) button.active,
+.filter-row:nth-of-type(3) button:hover,
+.filter-row:nth-of-type(3) button.active,
+#regionFilters button:hover,
+#regionFilters button.active,
+#districtFilters button:hover,
+#districtFilters button.active {
+  background: #1f2937 !important;
+  color: #10b981 !important;
+}
