@@ -437,3 +437,90 @@ document.addEventListener("DOMContentLoaded", () => {
     msgBox.scrollTop = msgBox.scrollHeight;
   });
 });
+/* =========================================================
+   NILESONGS.COM — LIVE AI DJ CHATBOT WIDGET
+   ========================================================= */
+(function () {
+  function initNileSongsAI() {
+    if (document.getElementById("ns-chat-toggle")) return;
+
+    const FUNCTION_URL = "https://supabase.co";
+
+    const chatWrapper = document.createElement("div");
+    chatWrapper.innerHTML = `
+      <button type="button" id="ns-chat-toggle" class="ns-chat-toggle">🤖 Ask AI DJ</button>
+      <div id="ns-chat-window" class="ns-chat-window" style="display:none;">
+        <div class="ns-chat-top">
+          <span>🎧 <strong>NileSongs AI DJ</strong></span>
+          <button type="button" id="ns-chat-close" aria-label="Close chat">✕</button>
+        </div>
+        <div id="ns-chat-messages" class="ns-chat-messages">
+          <div class="ns-msg-bot">👋 Yo! Ask me for West Nile hits, Arua artists, Gospel, or party tracks on NileSongs.com!</div>
+        </div>
+        <form id="ns-chat-form" class="ns-chat-form">
+          <input type="text" id="ns-chat-input" placeholder="Ask for songs or artists..." required />
+          <button type="submit">Send</button>
+        </form>
+      </div>
+    `;
+    document.body.appendChild(chatWrapper);
+
+    const toggleBtn = document.getElementById("ns-chat-toggle");
+    const closeBtn = document.getElementById("ns-chat-close");
+    const chatWin = document.getElementById("ns-chat-window");
+    const msgBox = document.getElementById("ns-chat-messages");
+    const chatForm = document.getElementById("ns-chat-form");
+    const chatInput = document.getElementById("ns-chat-input");
+
+    toggleBtn.addEventListener("click", () => {
+      chatWin.style.display = chatWin.style.display === "none" ? "flex" : "none";
+    });
+    closeBtn.addEventListener("click", () => {
+      chatWin.style.display = "none";
+    });
+
+    chatForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = chatInput.value.trim();
+      if (!text) return;
+
+      msgBox.innerHTML += `<div class="ns-msg-user">${text}</div>`;
+      chatInput.value = "";
+      msgBox.scrollTop = msgBox.scrollHeight;
+
+      const loadingId = "ns-load-" + Date.now();
+      msgBox.innerHTML += `<div id="${loadingId}" class="ns-msg-bot">Thinking...</div>`;
+      msgBox.scrollTop = msgBox.scrollHeight;
+
+      const titles = Array.from(document.querySelectorAll("#trendingGrid h3, #latestGrid h3, .song-card h3, .card h3"))
+        .slice(0, 15)
+        .map((el) => el.textContent.trim())
+        .join(", ");
+
+      try {
+        const headers = { "Content-Type": "application/json" };
+        if (typeof SUPABASE_ANON_KEY !== "undefined") {
+          headers["apikey"] = SUPABASE_ANON_KEY;
+          headers["Authorization"] = `Bearer ${SUPABASE_ANON_KEY}`;
+        }
+
+        const res = await fetch(FUNCTION_URL, {
+          method: "POST",
+          headers,
+          body: JSON.stringify({ message: text, tracksContext: titles }),
+        });
+        const data = await res.json();
+        document.getElementById(loadingId).textContent = data.reply || "Try searching our latest tracks above!";
+      } catch {
+        document.getElementById(loadingId).textContent = "Network busy—try using the search bar above!";
+      }
+      msgBox.scrollTop = msgBox.scrollHeight;
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initNileSongsAI);
+  } else {
+    initNileSongsAI();
+  }
+})();
