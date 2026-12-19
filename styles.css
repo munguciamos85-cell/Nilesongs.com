@@ -1233,3 +1233,110 @@ a[download]:hover, .download-btn:hover {
   font-size: 0.84rem;
   resize: vertical;
 }
+/* =========================================================
+   NILESONGS.COM — FLOATING AI DJ CHAT WIDGET
+   ========================================================= */
+.ns-chat-toggle {
+  position: fixed;
+  bottom: 82px;
+  right: 18px;
+  z-index: 9999;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #10b981, #06b6d4);
+  color: #06131f;
+  font-weight: 800;
+  font-size: 0.86rem;
+  border: none;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+  cursor: pointer;
+}
+
+.ns-chat-window {
+  position: fixed;
+  bottom: 132px;
+  right: 18px;
+  width: 310px;
+  max-width: calc(100vw - 36px);
+  height: 360px;
+  background: #0d131f;
+  border: 1px solid #22d3ee;
+  border-radius: 16px;
+  z-index: 9999;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
+}
+
+.ns-chat-top {
+  background: #131c2b;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #ffffff;
+  font-size: 0.9rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ns-chat-top button {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.ns-chat-messages {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.83rem;
+}
+
+.ns-msg-bot {
+  background: #172133;
+  color: #e2e8f0;
+  padding: 8px 12px;
+  border-radius: 12px 12px 12px 2px;
+  align-self: flex-start;
+  max-width: 85%;
+}
+
+.ns-msg-user {
+  background: #10b981;
+  color: #052e16;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 12px 12px 2px 12px;
+  align-self: flex-end;
+  max-width: 85%;
+}
+
+.ns-chat-form {
+  display: flex;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: #111827;
+}
+
+.ns-chat-form input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 10px 12px;
+  color: #ffffff;
+  font-size: 0.84rem;
+  outline: none;
+}
+
+.ns-chat-form button {
+  background: #22d3ee;
+  color: #06131f;
+  font-weight: 800;
+  border: none;
+  padding: 0 14px;
+  cursor: pointer;
+}
