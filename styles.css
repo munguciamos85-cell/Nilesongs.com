@@ -1245,3 +1245,160 @@ main section > div > div button {
   padding: 6px 12px !important;
   margin-top: 4px !important;
 }
+/* =========================================================
+   NILESONGS.COM — CLEAN HORIZONTAL FILTERS & MDUNDO BOXES
+   ========================================================= */
+
+/* 1. Search Bar & Reset Button Row */
+.search-bar, .search-container, .filter-controls {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin-bottom: 16px !important;
+}
+
+.search-bar input, input[type="search"], input[type="text"] {
+  flex: 1 1 260px !important;
+  padding: 10px 18px !important;
+  border-radius: 999px !important;
+  background: #131c28 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+}
+
+/* 2. Fix Region, West Nile District & Genre Rows (Horizontal Wrap, NO Play Icons!) */
+.filter-group, .filter-section, .filters-box {
+  background: #0d1219 !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  border-radius: 16px !important;
+  padding: 16px 20px !important;
+  margin-bottom: 14px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+
+.filter-pills, .region-filters, .district-filters, .genre-filters {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.filter-pills button,
+.region-filters button,
+.district-filters button,
+.genre-filters button {
+  width: auto !important;
+  min-width: unset !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 7px 16px !important;
+  border-radius: 999px !important;
+  background: #161f2c !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #e2e8f0 !important;
+  font-size: 0.84rem !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.filter-pills button:hover,
+.region-filters button:hover,
+.district-filters button:hover,
+.genre-filters button:hover,
+.filter-pills button.active,
+.region-filters button.active,
+.district-filters button.active,
+.genre-filters button.active {
+  background: #10b981 !important;
+  border-color: #10b981 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35) !important;
+}
+
+/* Remove any accidental play icon from filter sections */
+.filter-group::after,
+.filter-group *::after,
+.filter-section::after,
+.filter-section *::after,
+.region-filters *::after,
+.district-filters *::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* 3. Mdundo Dark Section Wrappers (Trending, Latest, Artists, Videos) */
+#trending, #music, #videos, #artists, #charts {
+  background: #0d1219 !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 18px !important;
+  padding: 20px 22px !important;
+  margin: 20px auto !important;
+}
+
+/* 4. Side-by-Side Square Mdundo Cards ONLY Inside Media Grids */
+#trendingGrid,
+#latestGrid,
+#musicGrid,
+#videosGrid,
+#artistsGrid,
+.songs-grid,
+.videos-grid,
+.artists-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)) !important;
+  gap: 18px !important;
+}
+
+#trendingGrid > div,
+#latestGrid > div,
+#musicGrid > div,
+#videosGrid > div,
+#artistsGrid > div,
+.song-card,
+.video-card,
+.artist-card {
+  position: relative !important;
+  background: #131b26 !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  border-radius: 14px !important;
+  padding: 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  transition: transform 0.25s ease, border-color 0.25s ease !important;
+}
+
+#trendingGrid > div:hover,
+#latestGrid > div:hover,
+#musicGrid > div:hover,
+#videosGrid > div:hover,
+#artistsGrid > div:hover,
+.song-card:hover,
+.video-card:hover,
+.artist-card:hover {
+  transform: translateY(-4px) !important;
+  border-color: #10b981 !important;
+}
+
+/* Square Cover Image */
+#trendingGrid img,
+#latestGrid img,
+#musicGrid img,
+#videosGrid img,
+#artistsGrid img,
+.song-card img,
+.video-card img,
+.artist-card img {
+  width: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  height: auto !important;
+  object-fit: cover !important;
+  border-radius: 10px !important;
+  margin-bottom: 10px !important;
+}
