@@ -1102,4 +1102,52 @@ a[download]:hover, .download-btn:hover {
   text-align: center !important;
   white-space: nowrap !important;
 }
+/* =========================================================
+   NILESONGS.COM — A-Z FILTER BAR & WHATSAPP SHARE PILL
+   ========================================================= */
+.ns-az-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
 
+.ns-az-btn {
+  padding: 4px 9px !important;
+  border-radius: 6px !important;
+  background: #16202e !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #cbd5e1 !important;
+  font-size: 0.74rem !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+}
+
+.ns-az-btn:hover,
+.ns-az-btn.active {
+  background: #22d3ee !important;
+  color: #06131f !important;
+  border-color: #22d3ee !important;
+}
+
+.ns-wa-share {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #25d366 !important;
+  color: #052e16 !important;
+  font-weight: 800 !important;
+  font-size: 0.75rem !important;
+  padding: 6px 11px !important;
+  border-radius: 999px !important;
+  text-decoration: none !important;
+  margin-top: 4px !important;
+  transition: filter 0.2s ease !important;
+}
+
+.ns-wa-share:hover {
+  filter: brightness(1.1);
+}
